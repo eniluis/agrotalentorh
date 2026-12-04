@@ -1,733 +1,1313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#065f46" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>AgroTalento RH | Reclutamiento y Selección</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#065f46" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>AgroTalento RH | Reclutamiento y Selección</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            colors: {
+              agro: {
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                200: "#a7f3d0",
+                500: "#10b981",
+                600: "#059669",
+                700: "#047857",
+                800: "#065f46",
+                900: "#064e3b",
+              },
+            },
           },
-          colors: {
-            agro: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            }
-          }
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Estilos específicos para impresión de ficha de candidato */
+
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #print-area,
+        #print-area * {
+          visibility: visible;
+        }
+        #print-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          background: white !important;
+          padding: 20px !important;
+          box-shadow: none !important;
+        }
+        .no-print {
+          display: none !important;
         }
       }
-    };
-  </script>
+      /* Scrollbar limpio */
 
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
 
-    /* Estilos específicos para impresión de ficha de candidato */
-    @media print {
-      body * {
-        visibility: hidden;
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
       }
-      #print-area, #print-area * {
-        visibility: visible;
-      }
-      #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        padding: 20px !important;
-        box-shadow: none !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
 
-    /* Scrollbar limpio */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-800 pb-20 md:pb-0">
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
 
-  <!-- ===================================================================== -->
-  <!-- SIDEBAR DESKTOP (Navegación lateral en pantallas medianas/grandes)    -->
-  <!-- ===================================================================== -->
-  <aside class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-emerald-900 text-white shadow-xl z-30 no-print">
-    <div class="flex items-center gap-3 px-6 py-6 border-b border-emerald-800">
-      <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shadow-inner">
-        <i data-lucide="sprout" class="w-6 h-6"></i>
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen flex flex-col md:flex-row bg-slate-50 text-slate-800 pb-20 md:pb-0"
+  >
+    <!-- ===================================================================== -->
+    <!-- SIDEBAR DESKTOP (Navegación lateral en pantallas medianas/grandes)    -->
+    <!-- ===================================================================== -->
+    <aside
+      class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-emerald-900 text-white shadow-xl z-30 no-print"
+    >
+      <div
+        class="flex items-center gap-3 px-6 py-6 border-b border-emerald-800"
+      >
+        <div
+          class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shadow-inner"
+        >
+          <i data-lucide="sprout" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white">
+            AgroTalento <span class="text-emerald-400">RH</span>
+          </h1>
+          <p class="text-xs text-emerald-200/80">Reclutamiento en Campo</p>
+        </div>
       </div>
-      <div>
-        <h1 class="text-xl font-extrabold tracking-tight text-white">AgroTalento <span class="text-emerald-400">RH</span></h1>
-        <p class="text-xs text-emerald-200/80">Reclutamiento en Campo</p>
-      </div>
-    </div>
 
-    <!-- Indicador de estado Offline / PWA -->
-    <div class="px-6 pt-4">
-      <div id="pwa-status-badge" class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-800 text-xs">
-        <span class="flex items-center gap-2 text-emerald-200">
-          <span id="online-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="online-text">PWA Activa (Local)</span>
+      <!-- Indicador de estado Offline / PWA -->
+      <div class="px-6 pt-4">
+        <div
+          id="pwa-status-badge"
+          class="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-800 text-xs"
+        >
+          <span class="flex items-center gap-2 text-emerald-200">
+            <span
+              id="online-dot"
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            <span id="online-text">PWA Activa (Local)</span>
+          </span>
+          <button
+            id="btn-install-pwa"
+            class="hidden text-emerald-300 font-semibold hover:underline"
+          >
+            Instalar
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú de navegación Desktop -->
+      <nav class="flex-1 px-4 py-6 space-y-2">
+        <button
+          onclick="switchTab('solicitud')"
+          id="nav-desk-solicitud"
+          class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all bg-emerald-700 text-white shadow-md"
+        >
+          <i data-lucide="user-plus" class="w-5 h-5"></i>
+          <div>
+            <div class="text-sm">Nueva Solicitud</div>
+            <div class="text-[11px] font-normal text-emerald-200">
+              Auto-registro o con Linyu
+            </div>
+          </div>
+        </button>
+
+        <button
+          onclick="switchTab('candidatos')"
+          id="nav-desk-candidatos"
+          class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all text-emerald-100 hover:bg-emerald-800/60"
+        >
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <div class="flex-1">
+            <div class="text-sm flex items-center justify-between">
+              <span>Banco de Candidatos</span>
+              <span
+                id="badge-count-desk"
+                class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/30 text-emerald-200"
+                >1</span
+              >
+            </div>
+            <div class="text-[11px] font-normal text-emerald-300/70">
+              Evaluar y contratar
+            </div>
+          </div>
+        </button>
+
+        <button
+          onclick="switchTab('resumen')"
+          id="nav-desk-resumen"
+          class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all text-emerald-100 hover:bg-emerald-800/60"
+        >
+          <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          <div>
+            <div class="text-sm">Panel y Exportación</div>
+            <div class="text-[11px] font-normal text-emerald-300/70">
+              Métricas y Excel/CSV
+            </div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-emerald-800 text-xs text-emerald-300/70">
+        <div class="flex items-center gap-2 mb-1">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <span class="font-medium text-emerald-100">Caseta / Oficina RH</span>
+        </div>
+        <p>Datos guardados localmente en este dispositivo.</p>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- HEADER MÓVIL                                                          -->
+    <!-- ===================================================================== -->
+    <header
+      class="md:hidden sticky top-0 z-30 bg-emerald-900 text-white px-4 py-3.5 shadow-md flex items-center justify-between no-print"
+    >
+      <div class="flex items-center gap-2.5">
+        <div
+          class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300"
+        >
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold leading-tight">
+            AgroTalento <span class="text-emerald-400">RH</span>
+          </h1>
+          <p class="text-[11px] text-emerald-200">Reclutamiento en Campo</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span
+          id="mobile-offline-badge"
+          class="px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-700 text-[11px] text-emerald-200 flex items-center gap-1.5"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Offline
+          Listo
         </span>
-        <button id="btn-install-pwa" class="hidden text-emerald-300 font-semibold hover:underline">Instalar</button>
       </div>
-    </div>
+    </header>
 
-    <!-- Menú de navegación Desktop -->
-    <nav class="flex-1 px-4 py-6 space-y-2">
-      <button onclick="switchTab('solicitud')" id="nav-desk-solicitud" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all bg-emerald-700 text-white shadow-md">
-        <i data-lucide="user-plus" class="w-5 h-5"></i>
-        <div>
-          <div class="text-sm">Nueva Solicitud</div>
-          <div class="text-[11px] font-normal text-emerald-200">Auto-registro o con Linyu</div>
-        </div>
-      </button>
-
-      <button onclick="switchTab('candidatos')" id="nav-desk-candidatos" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all text-emerald-100 hover:bg-emerald-800/60">
-        <i data-lucide="users" class="w-5 h-5"></i>
-        <div class="flex-1">
-          <div class="text-sm flex items-center justify-between">
-            <span>Banco de Candidatos</span>
-            <span id="badge-count-desk" class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/30 text-emerald-200">1</span>
-          </div>
-          <div class="text-[11px] font-normal text-emerald-300/70">Evaluar y contratar</div>
-        </div>
-      </button>
-
-      <button onclick="switchTab('resumen')" id="nav-desk-resumen" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all text-emerald-100 hover:bg-emerald-800/60">
-        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-        <div>
-          <div class="text-sm">Panel y Exportación</div>
-          <div class="text-[11px] font-normal text-emerald-300/70">Métricas y Excel/CSV</div>
-        </div>
-      </button>
-    </nav>
-
-    <div class="p-4 border-t border-emerald-800 text-xs text-emerald-300/70">
-      <div class="flex items-center gap-2 mb-1">
-        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-        <span class="font-medium text-emerald-100">Caseta / Oficina RH</span>
-      </div>
-      <p>Datos guardados localmente en este dispositivo.</p>
-    </div>
-  </aside>
-
-  <!-- ===================================================================== -->
-  <!-- HEADER MÓVIL                                                          -->
-  <!-- ===================================================================== -->
-  <header class="md:hidden sticky top-0 z-30 bg-emerald-900 text-white px-4 py-3.5 shadow-md flex items-center justify-between no-print">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
-        <i data-lucide="sprout" class="w-5 h-5"></i>
-      </div>
-      <div>
-        <h1 class="text-base font-extrabold leading-tight">AgroTalento <span class="text-emerald-400">RH</span></h1>
-        <p class="text-[11px] text-emerald-200">Reclutamiento en Campo</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <span id="mobile-offline-badge" class="px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-700 text-[11px] text-emerald-200 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Offline Listo
-      </span>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- CONTENIDO PRINCIPAL                                                   -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 md:pl-72 w-full max-w-full overflow-x-hidden">
-    <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
-
-      <!-- ================================================================= -->
-      <!-- MÓDULO 1: NUEVA SOLICITUD (AUTO-REGISTRO / ASISTENCIA POR LINYU)  -->
-      <!-- ================================================================= -->
-      <section id="view-solicitud" class="space-y-6">
-        <!-- Encabezado y Selector de Modo -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
-                <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Registro Presencial en Caseta
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Solicitud de Empleo</h2>
-              <p class="text-sm text-slate-500 mt-1">Completa los datos del candidato o activa el modo guiado con Linyu.</p>
-            </div>
-
-            <!-- Switch Modo Auto-registro vs Linyu -->
-            <div class="bg-slate-100 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 border border-slate-200 shrink-0">
-              <button type="button" onclick="setFormMode('auto')" id="btn-mode-auto" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm">
-                <i data-lucide="file-edit" class="w-4 h-4"></i>
-                <span>Auto-registro</span>
-              </button>
-              <button type="button" onclick="setFormMode('linyu')" id="btn-mode-linyu" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-                <i data-lucide="bot" class="w-4 h-4 text-emerald-600"></i>
-                <span>Ayuda de Linyu</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Banner Asistente Linyu (Visible cuando el modo Linyu está activo) -->
-          <div id="linyu-assistant-banner" class="hidden mt-5 bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-600/40">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center shrink-0 border border-white/25 text-3xl">
-                🌱
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center gap-2">
-                  <span class="font-extrabold text-base sm:text-lg text-emerald-200">Linyu — Asistente de Reclutamiento</span>
-                  <span class="px-2 py-0.5 text-[11px] rounded-full bg-emerald-500/30 border border-emerald-300/30 font-semibold">Entrevista Guiada</span>
-                </div>
-                <p id="linyu-speech-text" class="text-sm sm:text-base text-white/95 mt-1 leading-relaxed">
-                  ¡Hola! Yo te ayudo a llenar tu solicitud paso a paso. No te preocupes si no sabes leer o escribir, vamos platicando y yo anoto tus datos.
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO PRINCIPAL                                                   -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 md:pl-72 w-full max-w-full overflow-x-hidden">
+      <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- ================================================================= -->
+        <!-- MÓDULO 1: NUEVA SOLICITUD (AUTO-REGISTRO / ASISTENCIA POR LINYU)  -->
+        <!-- ================================================================= -->
+        <section id="view-solicitud" class="space-y-6">
+          <!-- Encabezado y Selector de Modo -->
+          <div
+            class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80"
+          >
+            <div
+              class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2"
+                >
+                  <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                  Registro Presencial en Caseta
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Solicitud de Empleo
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                  Completa los datos del candidato o activa el modo guiado con
+                  Linyu.
                 </p>
               </div>
-              <div class="flex items-center gap-2 self-end sm:self-center">
-                <button type="button" onclick="speakLinyuText()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm hover:bg-emerald-50 transition shadow">
-                  <i data-lucide="volume-2" class="w-4 h-4 text-emerald-700"></i>
-                  <span>Escuchar</span>
+
+              <!-- Switch Modo Auto-registro vs Linyu -->
+              <div
+                class="bg-slate-100 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 border border-slate-200 shrink-0"
+              >
+                <button
+                  type="button"
+                  onclick="setFormMode('auto')"
+                  id="btn-mode-auto"
+                  class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm"
+                >
+                  <i data-lucide="file-edit" class="w-4 h-4"></i>
+                  <span>Auto-registro</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="setFormMode('linyu')"
+                  id="btn-mode-linyu"
+                  class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900"
+                >
+                  <i data-lucide="bot" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Ayuda de Linyu</span>
                 </button>
               </div>
             </div>
 
-            <!-- Barra de progreso de pasos de Linyu -->
-            <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="font-semibold text-emerald-200">Paso <span id="linyu-step-num">1</span> de 4:</span>
-                <span id="linyu-step-title" class="text-white font-medium">Foto y Datos Personales</span>
-              </div>
-              <div class="flex gap-1.5">
-                <button type="button" onclick="linyuPrevStep()" id="btn-linyu-prev" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 font-semibold" disabled>Anterior</button>
-                <button type="button" onclick="linyuNextStep()" id="btn-linyu-next" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-emerald-950 hover:bg-emerald-300 font-bold">Siguiente Paso</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Formulario de Solicitud -->
-        <form id="candidate-form" onsubmit="handleSaveCandidate(event)" class="space-y-6">
-          <input type="hidden" id="edit-candidate-id" value="" />
-
-          <!-- SECCIÓN 1: FOTO Y DATOS PERSONALES -->
-          <div id="form-step-1" class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-6">
-            <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">1</div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">Fotografía y Datos Personales</h3>
-                <p class="text-xs text-slate-500">Toma una foto clara del rostro del candidato e ingresa su información básica.</p>
-              </div>
-            </div>
-
-            <!-- Captura de Fotografía -->
-            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80">
-              <label class="block text-sm font-bold text-slate-800 mb-3">Fotografía del Candidato</label>
-              <div class="flex flex-col sm:flex-row items-center gap-5">
-                <!-- Vista previa de foto -->
-                <div class="relative w-36 h-44 rounded-2xl bg-slate-200 border-2 border-dashed border-slate-300 overflow-hidden flex items-center justify-center shrink-0 shadow-inner">
-                  <img id="photo-preview" src="" alt="Vista previa" class="hidden w-full h-full object-cover" />
-                  <video id="camera-stream" autoplay playsinline class="hidden w-full h-full object-cover"></video>
-                  <div id="photo-placeholder" class="text-center p-3 text-slate-400">
-                    <i data-lucide="camera" class="w-9 h-9 mx-auto mb-1.5 opacity-70"></i>
-                    <span class="text-xs font-medium block">Sin foto</span>
-                  </div>
+            <!-- Banner Asistente Linyu (Visible cuando el modo Linyu está activo) -->
+            <div
+              id="linyu-assistant-banner"
+              class="hidden mt-5 bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-600/40"
+            >
+              <div
+                class="flex flex-col sm:flex-row items-start sm:items-center gap-4"
+              >
+                <div
+                  class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center shrink-0 border border-white/25 text-3xl"
+                >
+                  🌱
                 </div>
-
-                <!-- Controles de Cámara / Archivo -->
-                <div class="flex-1 w-full space-y-3">
-                  <p id="linyu-hint-1" class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3 py-2 rounded-xl">
-                    💡 Linyu dice: "Mira a la cámara para tomarte tu foto de perfil, así Recursos Humanos te ubicará rápido."
+                <div class="flex-1">
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-extrabold text-base sm:text-lg text-emerald-200"
+                      >Linyu — Asistente de Reclutamiento</span
+                    >
+                    <span
+                      class="px-2 py-0.5 text-[11px] rounded-full bg-emerald-500/30 border border-emerald-300/30 font-semibold"
+                      >Entrevista Guiada</span
+                    >
+                  </div>
+                  <p
+                    id="linyu-speech-text"
+                    class="text-sm sm:text-base text-white/95 mt-1 leading-relaxed"
+                  >
+                    ¡Hola! Yo te ayudo a llenar tu solicitud paso a paso. No te
+                    preocupes si no sabes leer o escribir, vamos platicando y yo
+                    anoto tus datos.
                   </p>
-                  <div class="flex flex-wrap gap-2.5">
-                    <button type="button" id="btn-start-camera" onclick="startCamera()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition">
-                      <i data-lucide="video" class="w-4 h-4"></i>
-                      <span>Abrir Cámara</span>
-                    </button>
-                    <button type="button" id="btn-capture-photo" onclick="capturePhoto()" class="hidden flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-sm transition">
-                      <i data-lucide="aperture" class="w-4 h-4"></i>
-                      <span>Capturar Foto</span>
-                    </button>
-                    <label class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm cursor-pointer transition">
-                      <i data-lucide="upload" class="w-4 h-4 text-emerald-700"></i>
-                      <span>Subir / Cámara Móvil</span>
-                      <input type="file" id="photo-file-input" accept="image/*" capture="user" onchange="handlePhotoUpload(event)" class="hidden" />
-                    </label>
-                    <button type="button" id="btn-clear-photo" onclick="clearPhoto()" class="hidden px-3 py-3 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-sm font-semibold">
-                      <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                  </div>
-                  <p class="text-xs text-slate-500">En celular o tablet puedes usar "Subir / Cámara Móvil" para abrir la cámara nativa directamente.</p>
                 </div>
-              </div>
-              <canvas id="photo-canvas" class="hidden"></canvas>
-            </div>
-
-            <!-- Campos Personales -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="sm:col-span-2">
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Nombre Completo *</label>
-                <input type="text" id="input-nombre" required placeholder="Ej. KEVIN EDUARDO HERNANDEZ ESPINO" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base uppercase" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Teléfono / WhatsApp *</label>
-                <input type="tel" id="input-telefono" required placeholder="Ej. 4581203353" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Colonia / Comunidad *</label>
-                <input type="text" id="input-colonia" required placeholder="Ej. Colonia 20 de Noviembre" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base" />
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Situación Familiar y Dependientes Económicos</label>
-                <input type="text" id="input-familia" placeholder="Ej. Vive con su familia; su pareja depende económicamente de él" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Nivel Máximo de Estudios</label>
-                <select id="input-estudios" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base bg-white">
-                  <option value="Sin escolaridad / Sabe leer y escribir">Sin escolaridad</option>
-                  <option value="Primaria incompleta">Primaria incompleta</option>
-                  <option value="Primaria terminada" selected>Primaria terminada</option>
-                  <option value="Secundaria terminada">Secundaria terminada</option>
-                  <option value="Preparatoria / Bachillerato">Preparatoria / Bachillerato</option>
-                  <option value="Carrera Técnica / Superior">Carrera Técnica / Superior</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Observación de Estudios (Opcional)</label>
-                <input type="text" id="input-estudios-motivo" placeholder="Ej. No continuó por problemas económicos" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base" />
-              </div>
-            </div>
-          </div>
-
-          <!-- SECCIÓN 2: HABILIDADES, TRANSPORTE Y EXPECTATIVA -->
-          <div id="form-step-2" class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-6">
-            <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">2</div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">Habilidades de Campo, Transporte y Sueldo</h3>
-                <p class="text-xs text-slate-500">Información clave para asignar cuadrilla, ruta de transporte o maquinaria.</p>
-              </div>
-            </div>
-
-            <p id="linyu-hint-2" class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl">
-              💡 Linyu dice: "Cuéntame: ¿sabes manejar tractor?, ¿cómo te trasladas al rancho y cuánto esperas ganar a la semana?"
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <!-- Sabe manejar tractor -->
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">¿Sabe manejar tractor?</label>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="tractor" value="Sí" class="peer hidden" />
-                    <div class="py-3.5 px-4 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition">
-                      🚜 Sí sabe
-                    </div>
-                  </label>
-                  <label class="cursor-pointer">
-                    <input type="radio" name="tractor" value="No" checked class="peer hidden" />
-                    <div class="py-3.5 px-4 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition">
-                      No sabe
-                    </div>
-                  </label>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  <button
+                    type="button"
+                    onclick="speakLinyuText()"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-xs sm:text-sm hover:bg-emerald-50 transition shadow"
+                  >
+                    <i
+                      data-lucide="volume-2"
+                      class="w-4 h-4 text-emerald-700"
+                    ></i>
+                    <span>Escuchar</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- Disponibilidad de horario -->
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-2">Disponibilidad de Horario</label>
-                <select id="input-disponibilidad" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base bg-white">
-                  <option value="Completa (Inmediata)">Sí, disponibilidad completa</option>
-                  <option value="Solo turno matutino">Solo turno matutino</option>
-                  <option value="Requiere permiso días específicos">Con restricciones de días</option>
-                </select>
-              </div>
-
-              <!-- Medio de transporte -->
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Medio de Transporte Propio</label>
-                <select id="input-transporte" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base bg-white">
-                  <option value="Moto propia">🏍️ Moto propia</option>
-                  <option value="Vehículo propio"> pickup / Auto propio</option>
-                  <option value="Bicicleta">🚲 Bicicleta</option>
-                  <option value="Transporte público / Ruta">🚌 Transporte público / Ruta de personal</option>
-                  <option value="A pie / Raite">🚶 A pie / Raite</option>
-                </select>
-              </div>
-
-              <!-- Expectativa salarial semanal -->
-              <div>
-                <label class="block text-sm font-bold text-slate-700 mb-1.5">Expectativa Salarial Semanal ($ MXN)</label>
-                <div class="relative">
-                  <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">$</span>
-                  <input type="number" id="input-salario-esperado" min="0" step="50" placeholder="2000" class="w-full pl-9 pr-16 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base font-semibold" />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">/ sem</span>
+              <!-- Barra de progreso de pasos de Linyu -->
+              <div
+                class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div class="flex items-center gap-1.5">
+                  <span class="font-semibold text-emerald-200"
+                    >Paso <span id="linyu-step-num">1</span> de 4:</span
+                  >
+                  <span id="linyu-step-title" class="text-white font-medium"
+                    >Foto y Datos Personales</span
+                  >
+                </div>
+                <div class="flex gap-1.5">
+                  <button
+                    type="button"
+                    onclick="linyuPrevStep()"
+                    id="btn-linyu-prev"
+                    class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-40 font-semibold"
+                    disabled
+                  >
+                    Anterior
+                  </button>
+                  <button
+                    type="button"
+                    onclick="linyuNextStep()"
+                    id="btn-linyu-next"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-400 text-emerald-950 hover:bg-emerald-300 font-bold"
+                  >
+                    Siguiente Paso
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- SECCIÓN 3: HISTORIAL LABORAL (DINÁMICO) -->
-          <div id="form-step-3" class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">3</div>
+          <!-- Formulario de Solicitud -->
+          <form
+            id="candidate-form"
+            onsubmit="handleSaveCandidate(event)"
+            class="space-y-6"
+          >
+            <input type="hidden" id="edit-candidate-id" value="" />
+
+            <!-- SECCIÓN 1: FOTO Y DATOS PERSONALES -->
+            <div
+              id="form-step-1"
+              class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-6"
+            >
+              <div
+                class="flex items-center gap-3 border-b border-slate-100 pb-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold"
+                >
+                  1
+                </div>
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900">Experiencia Laboral Anterior</h3>
-                  <p class="text-xs text-slate-500">Agrega los ranchos o empresas donde haya trabajado recientemente.</p>
+                  <h3 class="text-lg font-bold text-slate-900">
+                    Fotografía y Datos Personales
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Toma una foto clara del rostro del candidato e ingresa su
+                    información básica.
+                  </p>
                 </div>
               </div>
-              <button type="button" onclick="addExperienceBlock()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm transition">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span>Agregar otro empleo</span>
+
+              <!-- Captura de Fotografía -->
+              <div
+                class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80"
+              >
+                <label class="block text-sm font-bold text-slate-800 mb-3"
+                  >Fotografía del Candidato</label
+                >
+                <div class="flex flex-col sm:flex-row items-center gap-5">
+                  <!-- Vista previa de foto -->
+                  <div
+                    class="relative w-36 h-44 rounded-2xl bg-slate-200 border-2 border-dashed border-slate-300 overflow-hidden flex items-center justify-center shrink-0 shadow-inner"
+                  >
+                    <img
+                      id="photo-preview"
+                      src=""
+                      alt="Vista previa"
+                      class="hidden w-full h-full object-cover"
+                    />
+                    <video
+                      id="camera-stream"
+                      autoplay
+                      playsinline
+                      class="hidden w-full h-full object-cover"
+                    ></video>
+                    <div
+                      id="photo-placeholder"
+                      class="text-center p-3 text-slate-400"
+                    >
+                      <i
+                        data-lucide="camera"
+                        class="w-9 h-9 mx-auto mb-1.5 opacity-70"
+                      ></i>
+                      <span class="text-xs font-medium block">Sin foto</span>
+                    </div>
+                  </div>
+
+                  <!-- Controles de Cámara / Archivo -->
+                  <div class="flex-1 w-full space-y-3">
+                    <p
+                      id="linyu-hint-1"
+                      class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3 py-2 rounded-xl"
+                    >
+                      💡 Linyu dice: "Mira a la cámara para tomarte tu foto de
+                      perfil, así Recursos Humanos te ubicará rápido."
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        id="btn-start-camera"
+                        onclick="startCamera()"
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition"
+                      >
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                        <span>Abrir Cámara</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="btn-capture-photo"
+                        onclick="capturePhoto()"
+                        class="hidden flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-sm transition"
+                      >
+                        <i data-lucide="aperture" class="w-4 h-4"></i>
+                        <span>Capturar Foto</span>
+                      </button>
+                      <label
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm cursor-pointer transition"
+                      >
+                        <i
+                          data-lucide="upload"
+                          class="w-4 h-4 text-emerald-700"
+                        ></i>
+                        <span>Subir / Cámara Móvil</span>
+                        <input
+                          type="file"
+                          id="photo-file-input"
+                          accept="image/*"
+                          capture="user"
+                          onchange="handlePhotoUpload(event)"
+                          class="hidden"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        id="btn-clear-photo"
+                        onclick="clearPhoto()"
+                        class="hidden px-3 py-3 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-sm font-semibold"
+                      >
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                      En celular o tablet puedes usar "Subir / Cámara Móvil"
+                      para abrir la cámara nativa directamente.
+                    </p>
+                  </div>
+                </div>
+                <canvas id="photo-canvas" class="hidden"></canvas>
+              </div>
+
+              <!-- Campos Personales -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Nombre Completo *</label
+                  >
+                  <input
+                    type="text"
+                    id="input-nombre"
+                    required
+                    placeholder="Ej. KEVIN EDUARDO HERNANDEZ ESPINO"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base uppercase"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Teléfono / WhatsApp *</label
+                  >
+                  <input
+                    type="tel"
+                    id="input-telefono"
+                    required
+                    placeholder="Ej. 4581203353"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Colonia / Comunidad *</label
+                  >
+                  <input
+                    type="text"
+                    id="input-colonia"
+                    required
+                    placeholder="Ej. Colonia 20 de Noviembre"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Situación Familiar y Dependientes Económicos</label
+                  >
+                  <input
+                    type="text"
+                    id="input-familia"
+                    placeholder="Ej. Vive con su familia; su pareja depende económicamente de él"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Nivel Máximo de Estudios</label
+                  >
+                  <select
+                    id="input-estudios"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base bg-white"
+                  >
+                    <option value="Sin escolaridad / Sabe leer y escribir">
+                      Sin escolaridad
+                    </option>
+                    <option value="Primaria incompleta">
+                      Primaria incompleta
+                    </option>
+                    <option value="Primaria terminada" selected>
+                      Primaria terminada
+                    </option>
+                    <option value="Secundaria terminada">
+                      Secundaria terminada
+                    </option>
+                    <option value="Preparatoria / Bachillerato">
+                      Preparatoria / Bachillerato
+                    </option>
+                    <option value="Carrera Técnica / Superior">
+                      Carrera Técnica / Superior
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Observación de Estudios (Opcional)</label
+                  >
+                  <input
+                    type="text"
+                    id="input-estudios-motivo"
+                    placeholder="Ej. No continuó por problemas económicos"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-base"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 2: HABILIDADES, TRANSPORTE Y EXPECTATIVA -->
+            <div
+              id="form-step-2"
+              class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-6"
+            >
+              <div
+                class="flex items-center gap-3 border-b border-slate-100 pb-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold"
+                >
+                  2
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">
+                    Habilidades de Campo, Transporte y Sueldo
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Información clave para asignar cuadrilla, ruta de transporte
+                    o maquinaria.
+                  </p>
+                </div>
+              </div>
+
+              <p
+                id="linyu-hint-2"
+                class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl"
+              >
+                💡 Linyu dice: "Cuéntame: ¿sabes manejar tractor?, ¿cómo te
+                trasladas al rancho y cuánto esperas ganar a la semana?"
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Sabe manejar tractor -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-2"
+                    >¿Sabe manejar tractor?</label
+                  >
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="tractor"
+                        value="Sí"
+                        class="peer hidden"
+                      />
+                      <div
+                        class="py-3.5 px-4 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition"
+                      >
+                        🚜 Sí sabe
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input
+                        type="radio"
+                        name="tractor"
+                        value="No"
+                        checked
+                        class="peer hidden"
+                      />
+                      <div
+                        class="py-3.5 px-4 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 transition"
+                      >
+                        No sabe
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Disponibilidad de horario -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-2"
+                    >Disponibilidad de Horario</label
+                  >
+                  <select
+                    id="input-disponibilidad"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base bg-white"
+                  >
+                    <option value="Completa (Inmediata)">
+                      Sí, disponibilidad completa
+                    </option>
+                    <option value="Solo turno matutino">
+                      Solo turno matutino
+                    </option>
+                    <option value="Requiere permiso días específicos">
+                      Con restricciones de días
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Medio de transporte -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Medio de Transporte Propio</label
+                  >
+                  <select
+                    id="input-transporte"
+                    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base bg-white"
+                  >
+                    <option value="Moto propia">🏍️ Moto propia</option>
+                    <option value="Vehículo propio">
+                      pickup / Auto propio
+                    </option>
+                    <option value="Bicicleta">🚲 Bicicleta</option>
+                    <option value="Transporte público / Ruta">
+                      🚌 Transporte público / Ruta de personal
+                    </option>
+                    <option value="A pie / Raite">🚶 A pie / Raite</option>
+                  </select>
+                </div>
+
+                <!-- Expectativa salarial semanal -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                    >Expectativa Salarial Semanal ($ MXN)</label
+                  >
+                  <div class="relative">
+                    <span
+                      class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400"
+                      >$</span
+                    >
+                    <input
+                      type="number"
+                      id="input-salario-esperado"
+                      min="0"
+                      step="50"
+                      placeholder="2000"
+                      class="w-full pl-9 pr-16 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base font-semibold"
+                    />
+                    <span
+                      class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400"
+                      >/ sem</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN 3: HISTORIAL LABORAL (DINÁMICO) -->
+            <div
+              id="form-step-3"
+              class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-5"
+            >
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold"
+                  >
+                    3
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-900">
+                      Experiencia Laboral Anterior
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                      Agrega los ranchos o empresas donde haya trabajado
+                      recientemente.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="addExperienceBlock()"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm transition"
+                >
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Agregar otro empleo</span>
+                </button>
+              </div>
+
+              <p
+                id="linyu-hint-3"
+                class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl"
+              >
+                💡 Linyu dice: "¿En qué rancho o empresa trabajaste antes?
+                Platícame qué hacías, cuánto ganabas a la semana y por qué
+                saliste."
+              </p>
+
+              <!-- Contenedor de empleos dinámicos -->
+              <div id="experience-list" class="space-y-4"></div>
+            </div>
+
+            <!-- SECCIÓN 4: SALUD Y OBSERVACIONES PREVENTIVAS -->
+            <div
+              id="form-step-4"
+              class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-4"
+            >
+              <div
+                class="flex items-center gap-3 border-b border-slate-100 pb-4"
+              >
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold"
+                >
+                  4
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">
+                    Salud, Alergias y Observaciones
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Importante para seguridad laboral (ej. reacciones a
+                    agroquímicos o lesiones).
+                  </p>
+                </div>
+              </div>
+
+              <p
+                id="linyu-hint-4"
+                class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl"
+              >
+                💡 Linyu dice: "¿Alguna vez te has enfermado por líquidos de
+                fumigación o tienes alguna molestia física que debamos cuidar?"
+              </p>
+
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5"
+                  >Notas de Salud / Seguridad / Observaciones Generales</label
+                >
+                <textarea
+                  id="input-salud"
+                  rows="3"
+                  placeholder="Ej. Antecedente de malestar por químico fuerte de fumigación. Se recomienda evitar exposición directa a agroquímicos."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Botones de Guardado -->
+            <div
+              class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2"
+            >
+              <button
+                type="button"
+                onclick="resetForm()"
+                class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition"
+              >
+                Limpiar Formulario
+              </button>
+              <button
+                type="submit"
+                class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base shadow-lg shadow-emerald-700/25 transition"
+              >
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Guardar Solicitud en Banco RH</span>
               </button>
             </div>
+          </form>
+        </section>
 
-            <p id="linyu-hint-3" class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl">
-              💡 Linyu dice: "¿En qué rancho o empresa trabajaste antes? Platícame qué hacías, cuánto ganabas a la semana y por qué saliste."
-            </p>
-
-            <!-- Contenedor de empleos dinámicos -->
-            <div id="experience-list" class="space-y-4"></div>
+        <!-- ================================================================= -->
+        <!-- MÓDULO 2: BANCO DE CANDIDATOS (EVALUACIÓN Y CONTRATACIÓN RH)      -->
+        <!-- ================================================================= -->
+        <section id="view-candidatos" class="hidden space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Banco de Candidatos
+              </h2>
+              <p class="text-sm text-slate-500">
+                Examina solicitudes, revisa antecedentes en campo y toma
+                decisiones de contratación.
+              </p>
+            </div>
+            <button
+              onclick="switchTab('solicitud')"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Nueva Solicitud</span>
+            </button>
           </div>
 
-          <!-- SECCIÓN 4: SALUD Y OBSERVACIONES PREVENTIVAS -->
-          <div id="form-step-4" class="form-section bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-4">
-            <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">4</div>
-              <div>
-                <h3 class="text-lg font-bold text-slate-900">Salud, Alergias y Observaciones</h3>
-                <p class="text-xs text-slate-500">Importante para seguridad laboral (ej. reacciones a agroquímicos o lesiones).</p>
+          <!-- Barra de Filtros Objetivos -->
+          <div
+            class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <!-- Búsqueda texto -->
+              <div class="md:col-span-5 relative">
+                <i
+                  data-lucide="search"
+                  class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+                ></i>
+                <input
+                  type="text"
+                  id="filter-search"
+                  oninput="renderCandidates()"
+                  placeholder="Buscar por nombre, colonia, rancho o cultivo..."
+                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm"
+                />
+              </div>
+
+              <!-- Filtro Estatus -->
+              <div class="md:col-span-3">
+                <select
+                  id="filter-status"
+                  onchange="renderCandidates()"
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm bg-white font-medium"
+                >
+                  <option value="TODOS">Estatus: Todos</option>
+                  <option value="En revisión">🟡 En revisión</option>
+                  <option value="Preseleccionado">🔵 Preseleccionado</option>
+                  <option value="Contratado">🟢 Contratado</option>
+                  <option value="No viable">🔴 No viable</option>
+                </select>
+              </div>
+
+              <!-- Filtro Salario Máximo -->
+              <div class="md:col-span-4">
+                <select
+                  id="filter-salary"
+                  onchange="renderCandidates()"
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm bg-white font-medium"
+                >
+                  <option value="999999">
+                    Expectativa salarial: Cualquiera
+                  </option>
+                  <option value="1800">Hasta $1,800 / sem</option>
+                  <option value="2000">Hasta $2,000 / sem</option>
+                  <option value="2500">Hasta $2,500 / sem</option>
+                </select>
               </div>
             </div>
 
-            <p id="linyu-hint-4" class="hidden text-xs font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2.5 rounded-xl">
-              💡 Linyu dice: "¿Alguna vez te has enfermado por líquidos de fumigación o tienes alguna molestia física que debamos cuidar?"
-            </p>
+            <!-- Chips de Filtros Rápidos -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-bold text-slate-500 mr-1"
+                >Filtros rápidos:</span
+              >
+              <button
+                type="button"
+                id="chip-tractor"
+                onclick="toggleChipFilter('tractor')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5"
+              >
+                <span>🚜 Maneja Tractor</span>
+              </button>
+              <button
+                type="button"
+                id="chip-transporte"
+                onclick="toggleChipFilter('transporte')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5"
+              >
+                <span>🏍️ Transporte Propio (Moto/Auto)</span>
+              </button>
+              <button
+                type="button"
+                id="chip-disponibilidad"
+                onclick="toggleChipFilter('disponibilidad')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5"
+              >
+                <span>⏰ Disponibilidad Completa</span>
+              </button>
+              <button
+                type="button"
+                onclick="clearAllFilters()"
+                class="ml-auto text-xs font-semibold text-emerald-700 hover:underline px-2 py-1"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+          </div>
 
+          <!-- Grid de Tarjetas de Candidatos -->
+          <div
+            id="candidates-grid"
+            class="grid grid-cols-1 lg:grid-cols-2 gap-5"
+          ></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- MÓDULO 3: PANEL RESUMEN / EXPORTACIÓN                             -->
+        <!-- ================================================================= -->
+        <section id="view-resumen" class="hidden space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">Notas de Salud / Seguridad / Observaciones Generales</label>
-              <textarea id="input-salud" rows="3" placeholder="Ej. Antecedente de malestar por químico fuerte de fumigación. Se recomienda evitar exposición directa a agroquímicos." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-base"></textarea>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Panel Resumen y Exportación
+              </h2>
+              <p class="text-sm text-slate-500">
+                Indicadores clave de reclutamiento en campo y respaldo de datos.
+              </p>
+            </div>
+            <button
+              onclick="exportToCSV()"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-md transition"
+            >
+              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+              <span>Exportar Base a Excel / CSV</span>
+            </button>
+          </div>
+
+          <!-- Tarjetas de KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div
+              class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-3"
+              >
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div
+                id="kpi-total"
+                class="text-3xl font-extrabold text-slate-900"
+              >
+                0
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">
+                Total Solicitudes
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3"
+              >
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div
+                id="kpi-preseleccionados"
+                class="text-3xl font-extrabold text-blue-700"
+              >
+                0
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">
+                Preseleccionados
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3"
+              >
+                <i data-lucide="badge-check" class="w-5 h-5"></i>
+              </div>
+              <div
+                id="kpi-contratados"
+                class="text-3xl font-extrabold text-emerald-700"
+              >
+                0
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">
+                Contratados
+              </div>
+            </div>
+
+            <div
+              class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"
+              >
+                <i data-lucide="bike" class="w-5 h-5"></i>
+              </div>
+              <div
+                id="kpi-transporte"
+                class="text-3xl font-extrabold text-amber-700"
+              >
+                0
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">
+                Con Moto / Auto
+              </div>
+            </div>
+
+            <div
+              class="col-span-2 lg:col-span-1 bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3"
+              >
+                <i data-lucide="tractor" class="w-5 h-5"></i>
+              </div>
+              <div
+                id="kpi-tractoristas"
+                class="text-3xl font-extrabold text-purple-700"
+              >
+                0
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-1">
+                Tractoristas
+              </div>
             </div>
           </div>
 
-          <!-- Botones de Guardado -->
-          <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
-            <button type="button" onclick="resetForm()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition">
-              Limpiar Formulario
-            </button>
-            <button type="submit" class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base shadow-lg shadow-emerald-700/25 transition">
-              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-              <span>Guardar Solicitud en Banco RH</span>
-            </button>
+          <!-- Tabla rápida de resumen y herramientas -->
+          <div
+            class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <h3 class="text-lg font-bold text-slate-900">
+                Listado Consolidado de Reclutamiento
+              </h3>
+              <button
+                onclick="restoreDemoData()"
+                class="text-xs font-semibold text-slate-500 hover:text-emerald-700 underline self-start sm:self-auto"
+              >
+                Restaurar candidato de ejemplo (Kevin Eduardo)
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr
+                    class="border-b border-slate-200 text-slate-500 text-xs uppercase"
+                  >
+                    <th class="py-3 px-3">Candidato</th>
+                    <th class="py-3 px-3">Colonia</th>
+                    <th class="py-3 px-3">Transporte</th>
+                    <th class="py-3 px-3">Expectativa</th>
+                    <th class="py-3 px-3">Área Sugerida</th>
+                    <th class="py-3 px-3">Estatus</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="summary-table-body"
+                  class="divide-y divide-slate-100"
+                ></tbody>
+              </table>
+            </div>
           </div>
-        </form>
-      </section>
+        </section>
+      </div>
+    </main>
 
-      <!-- ================================================================= -->
-      <!-- MÓDULO 2: BANCO DE CANDIDATOS (EVALUACIÓN Y CONTRATACIÓN RH)      -->
-      <!-- ================================================================= -->
-      <section id="view-candidatos" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Banco de Candidatos</h2>
-            <p class="text-sm text-slate-500">Examina solicitudes, revisa antecedentes en campo y toma decisiones de contratación.</p>
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL                                    -->
+    <!-- ===================================================================== -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-2xl z-40 grid grid-cols-3 no-print"
+    >
+      <button
+        onclick="switchTab('solicitud')"
+        id="nav-mob-solicitud"
+        class="nav-btn-mob flex flex-col items-center justify-center py-2.5 px-1 text-emerald-700 font-bold"
+      >
+        <i data-lucide="user-plus" class="w-5 h-5 mb-1"></i>
+        <span class="text-[11px]">Solicitud</span>
+      </button>
+      <button
+        onclick="switchTab('candidatos')"
+        id="nav-mob-candidatos"
+        class="nav-btn-mob relative flex flex-col items-center justify-center py-2.5 px-1 text-slate-500 font-semibold"
+      >
+        <i data-lucide="users" class="w-5 h-5 mb-1"></i>
+        <span class="text-[11px]">Candidatos</span>
+        <span
+          id="badge-count-mob"
+          class="absolute top-1.5 right-6 px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-600 text-white font-bold"
+          >1</span
+        >
+      </button>
+      <button
+        onclick="switchTab('resumen')"
+        id="nav-mob-resumen"
+        class="nav-btn-mob flex flex-col items-center justify-center py-2.5 px-1 text-slate-500 font-semibold"
+      >
+        <i data-lucide="bar-chart-3" class="w-5 h-5 mb-1"></i>
+        <span class="text-[11px]">Resumen</span>
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE EXPEDIENTE Y EVALUACIÓN DE CANDIDATO (PARA RH)               -->
+    <!-- ===================================================================== -->
+    <div
+      id="candidate-modal"
+      class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    >
+      <div
+        id="print-area"
+        class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col"
+      >
+        <!-- Header Modal -->
+        <div
+          class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between shrink-0 no-print"
+        >
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="folder-check" class="w-5 h-5 text-emerald-300"></i>
+            <h3 class="font-extrabold text-base sm:text-lg">
+              Expediente y Evaluación de Candidato
+            </h3>
           </div>
-          <button onclick="switchTab('solicitud')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Nueva Solicitud</span>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="window.print()"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition"
+            >
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Imprimir Ficha</span>
+            </button>
+            <button
+              onclick="closeCandidateModal()"
+              class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuerpo Scrolleable del Expediente -->
+        <div
+          id="modal-content-body"
+          class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1"
+        ></div>
+
+        <!-- Footer de Decisión RH -->
+        <div
+          class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 no-print"
+        >
+          <button
+            type="button"
+            id="btn-delete-candidate"
+            class="text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1.5 self-start sm:self-auto"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Eliminar registro</span>
           </button>
-        </div>
-
-        <!-- Barra de Filtros Objetivos -->
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-            <!-- Búsqueda texto -->
-            <div class="md:col-span-5 relative">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="filter-search" oninput="renderCandidates()" placeholder="Buscar por nombre, colonia, rancho o cultivo..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm" />
-            </div>
-
-            <!-- Filtro Estatus -->
-            <div class="md:col-span-3">
-              <select id="filter-status" onchange="renderCandidates()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm bg-white font-medium">
-                <option value="TODOS">Estatus: Todos</option>
-                <option value="En revisión">🟡 En revisión</option>
-                <option value="Preseleccionado">🔵 Preseleccionado</option>
-                <option value="Contratado">🟢 Contratado</option>
-                <option value="No viable">🔴 No viable</option>
-              </select>
-            </div>
-
-            <!-- Filtro Salario Máximo -->
-            <div class="md:col-span-4">
-              <select id="filter-salary" onchange="renderCandidates()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm bg-white font-medium">
-                <option value="999999">Expectativa salarial: Cualquiera</option>
-                <option value="1800">Hasta $1,800 / sem</option>
-                <option value="2000">Hasta $2,000 / sem</option>
-                <option value="2500">Hasta $2,500 / sem</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Chips de Filtros Rápidos -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs font-bold text-slate-500 mr-1">Filtros rápidos:</span>
-            <button type="button" id="chip-tractor" onclick="toggleChipFilter('tractor')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
-              <span>🚜 Maneja Tractor</span>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+            <button
+              type="button"
+              onclick="closeCandidateModal()"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100"
+            >
+              Cerrar
             </button>
-            <button type="button" id="chip-transporte" onclick="toggleChipFilter('transporte')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
-              <span>🏍️ Transporte Propio (Moto/Auto)</span>
-            </button>
-            <button type="button" id="chip-disponibilidad" onclick="toggleChipFilter('disponibilidad')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
-              <span>⏰ Disponibilidad Completa</span>
-            </button>
-            <button type="button" onclick="clearAllFilters()" class="ml-auto text-xs font-semibold text-emerald-700 hover:underline px-2 py-1">
-              Limpiar filtros
+            <button
+              type="button"
+              onclick="saveRHEvaluation()"
+              class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow transition flex items-center gap-2"
+            >
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Guardar Evaluación RH</span>
             </button>
           </div>
-        </div>
-
-        <!-- Grid de Tarjetas de Candidatos -->
-        <div id="candidates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- MÓDULO 3: PANEL RESUMEN / EXPORTACIÓN                             -->
-      <!-- ================================================================= -->
-      <section id="view-resumen" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Panel Resumen y Exportación</h2>
-            <p class="text-sm text-slate-500">Indicadores clave de reclutamiento en campo y respaldo de datos.</p>
-          </div>
-          <button onclick="exportToCSV()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-md transition">
-            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-            <span>Exportar Base a Excel / CSV</span>
-          </button>
-        </div>
-
-        <!-- Tarjetas de KPIs -->
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-3">
-              <i data-lucide="users" class="w-5 h-5"></i>
-            </div>
-            <div id="kpi-total" class="text-3xl font-extrabold text-slate-900">0</div>
-            <div class="text-xs font-semibold text-slate-500 mt-1">Total Solicitudes</div>
-          </div>
-
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
-            </div>
-            <div id="kpi-preseleccionados" class="text-3xl font-extrabold text-blue-700">0</div>
-            <div class="text-xs font-semibold text-slate-500 mt-1">Preseleccionados</div>
-          </div>
-
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
-              <i data-lucide="badge-check" class="w-5 h-5"></i>
-            </div>
-            <div id="kpi-contratados" class="text-3xl font-extrabold text-emerald-700">0</div>
-            <div class="text-xs font-semibold text-slate-500 mt-1">Contratados</div>
-          </div>
-
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
-              <i data-lucide="bike" class="w-5 h-5"></i>
-            </div>
-            <div id="kpi-transporte" class="text-3xl font-extrabold text-amber-700">0</div>
-            <div class="text-xs font-semibold text-slate-500 mt-1">Con Moto / Auto</div>
-          </div>
-
-          <div class="col-span-2 lg:col-span-1 bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
-              <i data-lucide="tractor" class="w-5 h-5"></i>
-            </div>
-            <div id="kpi-tractoristas" class="text-3xl font-extrabold text-purple-700">0</div>
-            <div class="text-xs font-semibold text-slate-500 mt-1">Tractoristas</div>
-          </div>
-        </div>
-
-        <!-- Tabla rápida de resumen y herramientas -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-slate-900">Listado Consolidado de Reclutamiento</h3>
-            <button onclick="restoreDemoData()" class="text-xs font-semibold text-slate-500 hover:text-emerald-700 underline self-start sm:self-auto">
-              Restaurar candidato de ejemplo (Kevin Eduardo)
-            </button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                  <th class="py-3 px-3">Candidato</th>
-                  <th class="py-3 px-3">Colonia</th>
-                  <th class="py-3 px-3">Transporte</th>
-                  <th class="py-3 px-3">Expectativa</th>
-                  <th class="py-3 px-3">Área Sugerida</th>
-                  <th class="py-3 px-3">Estatus</th>
-                </tr>
-              </thead>
-              <tbody id="summary-table-body" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL                                    -->
-  <!-- ===================================================================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-2xl z-40 grid grid-cols-3 no-print">
-    <button onclick="switchTab('solicitud')" id="nav-mob-solicitud" class="nav-btn-mob flex flex-col items-center justify-center py-2.5 px-1 text-emerald-700 font-bold">
-      <i data-lucide="user-plus" class="w-5 h-5 mb-1"></i>
-      <span class="text-[11px]">Solicitud</span>
-    </button>
-    <button onclick="switchTab('candidatos')" id="nav-mob-candidatos" class="nav-btn-mob relative flex flex-col items-center justify-center py-2.5 px-1 text-slate-500 font-semibold">
-      <i data-lucide="users" class="w-5 h-5 mb-1"></i>
-      <span class="text-[11px]">Candidatos</span>
-      <span id="badge-count-mob" class="absolute top-1.5 right-6 px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-600 text-white font-bold">1</span>
-    </button>
-    <button onclick="switchTab('resumen')" id="nav-mob-resumen" class="nav-btn-mob flex flex-col items-center justify-center py-2.5 px-1 text-slate-500 font-semibold">
-      <i data-lucide="bar-chart-3" class="w-5 h-5 mb-1"></i>
-      <span class="text-[11px]">Resumen</span>
-    </button>
-  </nav>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL DE EXPEDIENTE Y EVALUACIÓN DE CANDIDATO (PARA RH)               -->
-  <!-- ===================================================================== -->
-  <div id="candidate-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div id="print-area" class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <!-- Header Modal -->
-      <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between shrink-0 no-print">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="folder-check" class="w-5 h-5 text-emerald-300"></i>
-          <h3 class="font-extrabold text-base sm:text-lg">Expediente y Evaluación de Candidato</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
-            <i data-lucide="printer" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Imprimir Ficha</span>
-          </button>
-          <button onclick="closeCandidateModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
         </div>
       </div>
-
-      <!-- Cuerpo Scrolleable del Expediente -->
-      <div id="modal-content-body" class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1"></div>
-
-      <!-- Footer de Decisión RH -->
-      <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 no-print">
-        <button type="button" id="btn-delete-candidate" class="text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1.5 self-start sm:self-auto">
-          <i data-lucide="trash-2" class="w-4 h-4"></i>
-          <span>Eliminar registro</span>
-        </button>
-        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-          <button type="button" onclick="closeCandidateModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">
-            Cerrar
-          </button>
-          <button type="button" onclick="saveRHEvaluation()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow transition flex items-center gap-2">
-            <i data-lucide="save" class="w-4 h-4"></i>
-            <span>Guardar Evaluación RH</span>
-          </button>
-        </div>
-      </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST DE NOTIFICACIONES (SIN ALERTAS NATIVAS)                         -->
-  <!-- ===================================================================== -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- ===================================================================== -->
+    <!-- TOAST DE NOTIFICACIONES (SIN ALERTAS NATIVAS)                         -->
+    <!-- ===================================================================== -->
+    <div
+      id="toast-container"
+      class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"
+    ></div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT DE LA APLICACIÓN                                           -->
-  <!-- ===================================================================== -->
-  <script>
-    // =========================================================================
-    // 1. CONFIGURACIÓN PWA (MANIFEST DINÁMICO Y SERVICE WORKER OFFLINE)
-    // =========================================================================
-    (function initPWA() {
-      const manifest = {
-        name: "AgroTalento RH - Reclutamiento en Campo",
-        short_name: "AgroTalento RH",
-        description: "Sistema de reclutamiento y selección para campo y agroindustria con asistente Linyu.",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#064e3b",
-        theme_color: "#065f46",
-        icons: [
-          {
-            src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23065f46'/><text x='50' y='65' font-size='55' text-anchor='middle'>🌱</text></svg>",
-            sizes: "192x192",
-            type: "image/svg+xml"
-          }
-        ]
-      };
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT DE LA APLICACIÓN                                           -->
+    <!-- ===================================================================== -->
+    <script>
+      // =========================================================================
+      // 1. CONFIGURACIÓN PWA (MANIFEST DINÁMICO Y SERVICE WORKER OFFLINE)
+      // =========================================================================
+      (function initPWA() {
+        const manifest = {
+          name: "AgroTalento RH - Reclutamiento en Campo",
+          short_name: "AgroTalento RH",
+          description:
+            "Sistema de reclutamiento y selección para campo y agroindustria con asistente Linyu.",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#064e3b",
+          theme_color: "#065f46",
+          icons: [
+            {
+              src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23065f46'/><text x='50' y='65' font-size='55' text-anchor='middle'>🌱</text></svg>",
+              sizes: "192x192",
+              type: "image/svg+xml",
+            },
+          ],
+        };
 
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const manifestURL = URL.createObjectURL(manifestBlob);
-      const linkEl = document.createElement('link');
-      linkEl.rel = 'manifest';
-      linkEl.href = manifestURL;
-      document.head.appendChild(linkEl);
+        const manifestBlob = new Blob([JSON.stringify(manifest)], {
+          type: "application/json",
+        });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const linkEl = document.createElement("link");
+        linkEl.rel = "manifest";
+        linkEl.href = manifestURL;
+        document.head.appendChild(linkEl);
 
-      // Service Worker embebido para caché offline
-      if ('serviceWorker' in navigator) {
-        const swCode = `
+        // Service Worker embebido para caché offline
+        if ("serviceWorker" in navigator) {
+          const swCode = `
           const CACHE_NAME = 'agrotalento-rh-v1';
           self.addEventListener('install', (e) => {
             self.skipWaiting();
@@ -741,39 +1321,43 @@
             );
           });
         `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (err) {
-          // Entorno sandbox sin soporte SW externo
+          try {
+            const swBlob = new Blob([swCode], {
+              type: "application/javascript",
+            });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (err) {
+            // Entorno sandbox sin soporte SW externo
+          }
         }
-      }
 
-      // Detector de estado de red
-      function updateOnlineStatus() {
-        const isOnline = navigator.onLine;
-        const dot = document.getElementById('online-dot');
-        const text = document.getElementById('online-text');
-        if (dot && text) {
-          dot.className = isOnline
-            ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
-            : 'w-2 h-2 rounded-full bg-amber-400';
-          text.textContent = isOnline ? 'En línea (Sincronizado)' : 'Modo Offline (Local)';
+        // Detector de estado de red
+        function updateOnlineStatus() {
+          const isOnline = navigator.onLine;
+          const dot = document.getElementById("online-dot");
+          const text = document.getElementById("online-text");
+          if (dot && text) {
+            dot.className = isOnline
+              ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+              : "w-2 h-2 rounded-full bg-amber-400";
+            text.textContent = isOnline
+              ? "En línea (Sincronizado)"
+              : "Modo Offline (Local)";
+          }
         }
-      }
-      window.addEventListener('online', updateOnlineStatus);
-      window.addEventListener('offline', updateOnlineStatus);
-      updateOnlineStatus();
-    })();
+        window.addEventListener("online", updateOnlineStatus);
+        window.addEventListener("offline", updateOnlineStatus);
+        updateOnlineStatus();
+      })();
 
-    // =========================================================================
-    // 2. BASE DE DATOS LOCAL Y CANDIDATO PRECARGADO (KEVIN EDUARDO)
-    // =========================================================================
-    const STORAGE_KEY = 'agrotalento_rh_candidates_v1';
+      // =========================================================================
+      // 2. BASE DE DATOS LOCAL Y CANDIDATO PRECARGADO (KEVIN EDUARDO)
+      // =========================================================================
+      const STORAGE_KEY = "agrotalento_rh_candidates_v1";
 
-    // Avatar SVG ilustrativo estilizado que representa al candidato Kevin Eduardo si aún no sube foto nueva
-    const KEVIN_AVATAR_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      // Avatar SVG ilustrativo estilizado que representa al candidato Kevin Eduardo si aún no sube foto nueva
+      const KEVIN_AVATAR_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -810,550 +1394,658 @@
       </svg>
     `)}`;
 
-    const DEFAULT_CANDIDATE = {
-      id: 'cand-kevin-001',
-      nombre: 'KEVIN EDUARDO HERNANDEZ ESPINO',
-      telefono: '4581203353',
-      colonia: 'Colonia 20 de Noviembre',
-      familia: 'Vive con su familia; su pareja depende económicamente de él.',
-      estudios: 'Primaria terminada',
-      estudiosMotivo: 'No siguió estudiando por problemas económicos.',
-      tractor: 'No',
-      disponibilidad: 'Completa (Inmediata)',
-      transporte: 'Moto propia',
-      salarioEsperado: 2000,
-      salud: 'ALERTA PREVENTIVA: En su último empleo se enfermó por exposición a químico fuerte al fumigar con mochila. Se recomienda asignar a labores de cosecha, empaque o cuadrilla general sin exposición directa a agroquímicos.',
-      foto: KEVIN_AVATAR_SVG,
-      modoRegistro: 'Asistido por Linyu',
-      fechaRegistro: '2026-12-04',
-      estatus: 'En revisión',
-      puestoSugerido: 'Cuadrilla de Cosecha / Producción',
-      calificacion: 4,
-      notasRH: 'Candidato con experiencia comprobable en hortalizas (cebolla) y labores de campo. Cuenta con moto propia para traslado puntual y disponibilidad completa. Evitar área de fumigación por sensibilidad a agroquímicos.',
-      experiencias: [
+      const DEFAULT_CANDIDATE = {
+        id: "cand-kevin-001",
+        nombre: "KEVIN EDUARDO HERNANDEZ ESPINO",
+        telefono: "4581203353",
+        colonia: "Colonia 20 de Noviembre",
+        familia: "Vive con su familia; su pareja depende económicamente de él.",
+        estudios: "Primaria terminada",
+        estudiosMotivo: "No siguió estudiando por problemas económicos.",
+        tractor: "No",
+        disponibilidad: "Completa (Inmediata)",
+        transporte: "Moto propia",
+        salarioEsperado: 2000,
+        salud:
+          "ALERTA PREVENTIVA: En su último empleo se enfermó por exposición a químico fuerte al fumigar con mochila. Se recomienda asignar a labores de cosecha, empaque o cuadrilla general sin exposición directa a agroquímicos.",
+        foto: KEVIN_AVATAR_SVG,
+        modoRegistro: "Asistido por Linyu",
+        fechaRegistro: "2026-12-04",
+        estatus: "En revisión",
+        puestoSugerido: "Cuadrilla de Cosecha / Producción",
+        calificacion: 4,
+        notasRH:
+          "Candidato con experiencia comprobable en hortalizas (cebolla) y labores de campo. Cuenta con moto propia para traslado puntual y disponibilidad completa. Evitar área de fumigación por sensibilidad a agroquímicos.",
+        experiencias: [
+          {
+            empresa: "Rancho Hermanos Mondragón",
+            ubicacion: "Luis Moya",
+            puesto: "Fumigador con mochila",
+            horario: "Lunes a sábado de 7:00 am a 3:00 pm",
+            sueldo: 1800,
+            tiempo: "Último empleo",
+            motivoSalida: "Se enfermó por el químico fuerte de fumigación.",
+          },
+          {
+            empresa: "Rancho Ojo Zarco",
+            ubicacion: "Pabellón",
+            puesto:
+              "Producción de verdura (Cebolla: plantar, cortar y limpiar)",
+            horario: "Lunes a sábado de 7:00 am a 3:00 pm",
+            sueldo: 1900,
+            tiempo: "4 meses",
+            motivoSalida:
+              "Fin de temporada / Ya no le hablaron para que fuera.",
+          },
+        ],
+      };
+
+      let candidates = [];
+      let currentPhotoBase64 = "";
+      let cameraMediaStream = null;
+      let currentModalCandidateId = null;
+      let formMode = "auto"; // 'auto' | 'linyu'
+      let linyuCurrentStep = 1;
+
+      // Estado de filtros rápidos
+      const activeChipFilters = {
+        tractor: false,
+        transporte: false,
+        disponibilidad: false,
+      };
+
+      function loadCandidates() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            candidates = [DEFAULT_CANDIDATE];
+            saveCandidatesToStorage();
+          } else {
+            const parsed = JSON.parse(raw);
+            candidates =
+              Array.isArray(parsed) && parsed.length > 0
+                ? parsed
+                : [DEFAULT_CANDIDATE];
+          }
+        } catch (e) {
+          candidates = [DEFAULT_CANDIDATE];
+        }
+        updateBadges();
+      }
+
+      function saveCandidatesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates));
+        } catch (e) {
+          showToast(
+            "Advertencia: Memoria local llena, intenta usar fotos más ligeras.",
+            "warning",
+          );
+        }
+        updateBadges();
+      }
+
+      function restoreDemoData() {
+        const exists = candidates.some((c) => c.id === DEFAULT_CANDIDATE.id);
+        if (!exists) {
+          candidates.unshift(DEFAULT_CANDIDATE);
+        } else {
+          const idx = candidates.findIndex(
+            (c) => c.id === DEFAULT_CANDIDATE.id,
+          );
+          candidates[idx] = JSON.parse(JSON.stringify(DEFAULT_CANDIDATE));
+        }
+        saveCandidatesToStorage();
+        renderCandidates();
+        renderSummary();
+        showToast(
+          "Expediente de Kevin Eduardo restaurado correctamente.",
+          "success",
+        );
+      }
+
+      // =========================================================================
+      // 3. NAVEGACIÓN ENTRE MÓDULOS
+      // =========================================================================
+      function switchTab(tabName) {
+        const views = ["solicitud", "candidatos", "resumen"];
+        views.forEach((v) => {
+          document
+            .getElementById(`view-${v}`)
+            .classList.toggle("hidden", v !== tabName);
+        });
+
+        // Actualizar botones Desktop
+        document.querySelectorAll(".nav-btn-desk").forEach((btn) => {
+          btn.classList.remove("bg-emerald-700", "text-white", "shadow-md");
+          btn.classList.add("text-emerald-100", "hover:bg-emerald-800/60");
+        });
+        const activeDesk = document.getElementById(`nav-desk-${tabName}`);
+        if (activeDesk) {
+          activeDesk.classList.add("bg-emerald-700", "text-white", "shadow-md");
+          activeDesk.classList.remove(
+            "text-emerald-100",
+            "hover:bg-emerald-800/60",
+          );
+        }
+
+        // Actualizar botones Móvil
+        document.querySelectorAll(".nav-btn-mob").forEach((btn) => {
+          btn.classList.remove("text-emerald-700", "font-bold");
+          btn.classList.add("text-slate-500", "font-semibold");
+        });
+        const activeMob = document.getElementById(`nav-mob-${tabName}`);
+        if (activeMob) {
+          activeMob.classList.add("text-emerald-700", "font-bold");
+          activeMob.classList.remove("text-slate-500", "font-semibold");
+        }
+
+        if (tabName === "candidatos") renderCandidates();
+        if (tabName === "resumen") renderSummary();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateBadges() {
+        const count = candidates.length;
+        const bDesk = document.getElementById("badge-count-desk");
+        const bMob = document.getElementById("badge-count-mob");
+        if (bDesk) bDesk.textContent = count;
+        if (bMob) bMob.textContent = count;
+      }
+
+      // =========================================================================
+      // 4. MODO ASISTIDO POR "LINYU" (ENTREVISTA GUIADA PASO A PASO + VOZ)
+      // =========================================================================
+      const LINYU_STEPS = [
         {
-          empresa: 'Rancho Hermanos Mondragón',
-          ubicacion: 'Luis Moya',
-          puesto: 'Fumigador con mochila',
-          horario: 'Lunes a sábado de 7:00 am a 3:00 pm',
-          sueldo: 1800,
-          tiempo: 'Último empleo',
-          motivoSalida: 'Se enfermó por el químico fuerte de fumigación.'
+          step: 1,
+          title: "Foto y Datos Personales",
+          speech:
+            "¡Hola! Soy Linyu. Primero vamos a tomarte una foto rápida y anotar tu nombre completo, tu número de celular, en qué colonia vives y quiénes dependen de ti.",
         },
         {
-          empresa: 'Rancho Ojo Zarco',
-          ubicacion: 'Pabellón',
-          puesto: 'Producción de verdura (Cebolla: plantar, cortar y limpiar)',
-          horario: 'Lunes a sábado de 7:00 am a 3:00 pm',
-          sueldo: 1900,
-          tiempo: '4 meses',
-          motivoSalida: 'Fin de temporada / Ya no le hablaron para que fuera.'
-        }
-      ]
-    };
+          step: 2,
+          title: "Tractor, Transporte y Sueldo",
+          speech:
+            "¡Muy bien! Ahora dime: ¿sabes manejar tractor?, ¿cómo te vienes a trabajar al rancho y cuánto te gustaría ganar a la semana?",
+        },
+        {
+          step: 3,
+          title: "Experiencia en el Campo",
+          speech:
+            "Platícame de tus trabajos anteriores. ¿En qué rancho estuviste, qué actividades hacías, cuánto ganabas y por qué saliste?",
+        },
+        {
+          step: 4,
+          title: "Salud y Seguridad Laboral",
+          speech:
+            "Por último, para cuidarte en el trabajo: ¿alguna vez te has enfermado por líquidos de fumigación o tienes alguna condición médica que debamos saber?",
+        },
+      ];
 
-    let candidates = [];
-    let currentPhotoBase64 = '';
-    let cameraMediaStream = null;
-    let currentModalCandidateId = null;
-    let formMode = 'auto'; // 'auto' | 'linyu'
-    let linyuCurrentStep = 1;
+      function setFormMode(mode) {
+        formMode = mode;
+        const btnAuto = document.getElementById("btn-mode-auto");
+        const btnLinyu = document.getElementById("btn-mode-linyu");
+        const banner = document.getElementById("linyu-assistant-banner");
 
-    // Estado de filtros rápidos
-    const activeChipFilters = {
-      tractor: false,
-      transporte: false,
-      disponibilidad: false
-    };
-
-    function loadCandidates() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          candidates = [DEFAULT_CANDIDATE];
-          saveCandidatesToStorage();
+        if (mode === "linyu") {
+          btnLinyu.className =
+            "flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-emerald-700 text-white shadow-sm";
+          btnAuto.className =
+            "flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+          banner.classList.remove("hidden");
+          linyuCurrentStep = 1;
+          updateLinyuUI();
         } else {
-          const parsed = JSON.parse(raw);
-          candidates = Array.isArray(parsed) && parsed.length > 0 ? parsed : [DEFAULT_CANDIDATE];
+          btnAuto.className =
+            "flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm";
+          btnLinyu.className =
+            "flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+          banner.classList.add("hidden");
+          // Mostrar todas las secciones y ocultar hints
+          [1, 2, 3, 4].forEach((n) => {
+            document
+              .getElementById(`form-step-${n}`)
+              .classList.remove("hidden", "ring-2", "ring-emerald-500");
+            document.getElementById(`linyu-hint-${n}`).classList.add("hidden");
+          });
         }
-      } catch (e) {
-        candidates = [DEFAULT_CANDIDATE];
-      }
-      updateBadges();
-    }
-
-    function saveCandidatesToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(candidates));
-      } catch (e) {
-        showToast('Advertencia: Memoria local llena, intenta usar fotos más ligeras.', 'warning');
-      }
-      updateBadges();
-    }
-
-    function restoreDemoData() {
-      const exists = candidates.some(c => c.id === DEFAULT_CANDIDATE.id);
-      if (!exists) {
-        candidates.unshift(DEFAULT_CANDIDATE);
-      } else {
-        const idx = candidates.findIndex(c => c.id === DEFAULT_CANDIDATE.id);
-        candidates[idx] = JSON.parse(JSON.stringify(DEFAULT_CANDIDATE));
-      }
-      saveCandidatesToStorage();
-      renderCandidates();
-      renderSummary();
-      showToast('Expediente de Kevin Eduardo restaurado correctamente.', 'success');
-    }
-
-    // =========================================================================
-    // 3. NAVEGACIÓN ENTRE MÓDULOS
-    // =========================================================================
-    function switchTab(tabName) {
-      const views = ['solicitud', 'candidatos', 'resumen'];
-      views.forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
-      });
-
-      // Actualizar botones Desktop
-      document.querySelectorAll('.nav-btn-desk').forEach(btn => {
-        btn.classList.remove('bg-emerald-700', 'text-white', 'shadow-md');
-        btn.classList.add('text-emerald-100', 'hover:bg-emerald-800/60');
-      });
-      const activeDesk = document.getElementById(`nav-desk-${tabName}`);
-      if (activeDesk) {
-        activeDesk.classList.add('bg-emerald-700', 'text-white', 'shadow-md');
-        activeDesk.classList.remove('text-emerald-100', 'hover:bg-emerald-800/60');
       }
 
-      // Actualizar botones Móvil
-      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
-        btn.classList.remove('text-emerald-700', 'font-bold');
-        btn.classList.add('text-slate-500', 'font-semibold');
-      });
-      const activeMob = document.getElementById(`nav-mob-${tabName}`);
-      if (activeMob) {
-        activeMob.classList.add('text-emerald-700', 'font-bold');
-        activeMob.classList.remove('text-slate-500', 'font-semibold');
-      }
+      function updateLinyuUI() {
+        const info = LINYU_STEPS[linyuCurrentStep - 1];
+        document.getElementById("linyu-step-num").textContent = info.step;
+        document.getElementById("linyu-step-title").textContent = info.title;
+        document.getElementById("linyu-speech-text").textContent = info.speech;
 
-      if (tabName === 'candidatos') renderCandidates();
-      if (tabName === 'resumen') renderSummary();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        document.getElementById("btn-linyu-prev").disabled =
+          linyuCurrentStep === 1;
+        const nextBtn = document.getElementById("btn-linyu-next");
+        nextBtn.textContent =
+          linyuCurrentStep === 4 ? "Ver Todo el Formulario" : "Siguiente Paso";
 
-    function updateBadges() {
-      const count = candidates.length;
-      const bDesk = document.getElementById('badge-count-desk');
-      const bMob = document.getElementById('badge-count-mob');
-      if (bDesk) bDesk.textContent = count;
-      if (bMob) bMob.textContent = count;
-    }
-
-    // =========================================================================
-    // 4. MODO ASISTIDO POR "LINYU" (ENTREVISTA GUIADA PASO A PASO + VOZ)
-    // =========================================================================
-    const LINYU_STEPS = [
-      {
-        step: 1,
-        title: 'Foto y Datos Personales',
-        speech: '¡Hola! Soy Linyu. Primero vamos a tomarte una foto rápida y anotar tu nombre completo, tu número de celular, en qué colonia vives y quiénes dependen de ti.'
-      },
-      {
-        step: 2,
-        title: 'Tractor, Transporte y Sueldo',
-        speech: '¡Muy bien! Ahora dime: ¿sabes manejar tractor?, ¿cómo te vienes a trabajar al rancho y cuánto te gustaría ganar a la semana?'
-      },
-      {
-        step: 3,
-        title: 'Experiencia en el Campo',
-        speech: 'Platícame de tus trabajos anteriores. ¿En qué rancho estuviste, qué actividades hacías, cuánto ganabas y por qué saliste?'
-      },
-      {
-        step: 4,
-        title: 'Salud y Seguridad Laboral',
-        speech: 'Por último, para cuidarte en el trabajo: ¿alguna vez te has enfermado por líquidos de fumigación o tienes alguna condición médica que debamos saber?'
-      }
-    ];
-
-    function setFormMode(mode) {
-      formMode = mode;
-      const btnAuto = document.getElementById('btn-mode-auto');
-      const btnLinyu = document.getElementById('btn-mode-linyu');
-      const banner = document.getElementById('linyu-assistant-banner');
-
-      if (mode === 'linyu') {
-        btnLinyu.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-emerald-700 text-white shadow-sm';
-        btnAuto.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
-        banner.classList.remove('hidden');
-        linyuCurrentStep = 1;
-        updateLinyuUI();
-      } else {
-        btnAuto.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-white text-emerald-800 shadow-sm';
-        btnLinyu.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
-        banner.classList.add('hidden');
-        // Mostrar todas las secciones y ocultar hints
-        [1, 2, 3, 4].forEach(n => {
-          document.getElementById(`form-step-${n}`).classList.remove('hidden', 'ring-2', 'ring-emerald-500');
-          document.getElementById(`linyu-hint-${n}`).classList.add('hidden');
+        [1, 2, 3, 4].forEach((n) => {
+          const sec = document.getElementById(`form-step-${n}`);
+          const hint = document.getElementById(`linyu-hint-${n}`);
+          hint.classList.remove("hidden");
+          if (n === linyuCurrentStep) {
+            sec.classList.remove("hidden");
+            sec.classList.add("ring-2", "ring-emerald-500");
+          } else {
+            sec.classList.add("hidden");
+            sec.classList.remove("ring-2", "ring-emerald-500");
+          }
         });
       }
-    }
 
-    function updateLinyuUI() {
-      const info = LINYU_STEPS[linyuCurrentStep - 1];
-      document.getElementById('linyu-step-num').textContent = info.step;
-      document.getElementById('linyu-step-title').textContent = info.title;
-      document.getElementById('linyu-speech-text').textContent = info.speech;
-
-      document.getElementById('btn-linyu-prev').disabled = linyuCurrentStep === 1;
-      const nextBtn = document.getElementById('btn-linyu-next');
-      nextBtn.textContent = linyuCurrentStep === 4 ? 'Ver Todo el Formulario' : 'Siguiente Paso';
-
-      [1, 2, 3, 4].forEach(n => {
-        const sec = document.getElementById(`form-step-${n}`);
-        const hint = document.getElementById(`linyu-hint-${n}`);
-        hint.classList.remove('hidden');
-        if (n === linyuCurrentStep) {
-          sec.classList.remove('hidden');
-          sec.classList.add('ring-2', 'ring-emerald-500');
+      function linyuNextStep() {
+        if (linyuCurrentStep < 4) {
+          linyuCurrentStep++;
+          updateLinyuUI();
         } else {
-          sec.classList.add('hidden');
-          sec.classList.remove('ring-2', 'ring-emerald-500');
+          // Mostrar todas las secciones para revisión final
+          [1, 2, 3, 4].forEach((n) => {
+            document
+              .getElementById(`form-step-${n}`)
+              .classList.remove("hidden", "ring-2", "ring-emerald-500");
+          });
+          showToast(
+            "¡Listo! Revisa los datos y presiona Guardar Solicitud.",
+            "success",
+          );
         }
-      });
-    }
-
-    function linyuNextStep() {
-      if (linyuCurrentStep < 4) {
-        linyuCurrentStep++;
-        updateLinyuUI();
-      } else {
-        // Mostrar todas las secciones para revisión final
-        [1, 2, 3, 4].forEach(n => {
-          document.getElementById(`form-step-${n}`).classList.remove('hidden', 'ring-2', 'ring-emerald-500');
-        });
-        showToast('¡Listo! Revisa los datos y presiona Guardar Solicitud.', 'success');
       }
-    }
 
-    function linyuPrevStep() {
-      if (linyuCurrentStep > 1) {
-        linyuCurrentStep--;
-        updateLinyuUI();
+      function linyuPrevStep() {
+        if (linyuCurrentStep > 1) {
+          linyuCurrentStep--;
+          updateLinyuUI();
+        }
       }
-    }
 
-    function speakLinyuText() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const text = document.getElementById('linyu-speech-text').textContent;
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'es-MX';
-        utterance.rate = 0.95;
-        window.speechSynthesis.speak(utterance);
-      } else {
-        showToast('Tu navegador no soporta lectura de voz automática.', 'info');
+      function speakLinyuText() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const text = document.getElementById("linyu-speech-text").textContent;
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "es-MX";
+          utterance.rate = 0.95;
+          window.speechSynthesis.speak(utterance);
+        } else {
+          showToast(
+            "Tu navegador no soporta lectura de voz automática.",
+            "info",
+          );
+        }
       }
-    }
 
-    // =========================================================================
-    // 5. CAPTURA DE FOTO (CÁMARA WEB O ARCHIVO MÓVIL)
-    // =========================================================================
-    async function startCamera() {
-      const video = document.getElementById('camera-stream');
-      const preview = document.getElementById('photo-preview');
-      const placeholder = document.getElementById('photo-placeholder');
-      const btnStart = document.getElementById('btn-start-camera');
-      const btnCapture = document.getElementById('btn-capture-photo');
+      // =========================================================================
+      // 5. CAPTURA DE FOTO (CÁMARA WEB O ARCHIVO MÓVIL)
+      // =========================================================================
+      async function startCamera() {
+        const video = document.getElementById("camera-stream");
+        const preview = document.getElementById("photo-preview");
+        const placeholder = document.getElementById("photo-placeholder");
+        const btnStart = document.getElementById("btn-start-camera");
+        const btnCapture = document.getElementById("btn-capture-photo");
 
-      try {
-        cameraMediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 640 } },
-          audio: false
-        });
-        video.srcObject = cameraMediaStream;
-        video.classList.remove('hidden');
-        preview.classList.add('hidden');
-        placeholder.classList.add('hidden');
-        btnStart.classList.add('hidden');
-        btnCapture.classList.remove('hidden');
-      } catch (err) {
-        showToast('No se pudo acceder a la cámara directa. Usa el botón "Subir / Cámara Móvil".', 'warning');
+        try {
+          cameraMediaStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: "user",
+              width: { ideal: 480 },
+              height: { ideal: 640 },
+            },
+            audio: false,
+          });
+          video.srcObject = cameraMediaStream;
+          video.classList.remove("hidden");
+          preview.classList.add("hidden");
+          placeholder.classList.add("hidden");
+          btnStart.classList.add("hidden");
+          btnCapture.classList.remove("hidden");
+        } catch (err) {
+          showToast(
+            'No se pudo acceder a la cámara directa. Usa el botón "Subir / Cámara Móvil".',
+            "warning",
+          );
+        }
       }
-    }
 
-    function capturePhoto() {
-      const video = document.getElementById('camera-stream');
-      const canvas = document.getElementById('photo-canvas');
-      const preview = document.getElementById('photo-preview');
-      const btnStart = document.getElementById('btn-start-camera');
-      const btnCapture = document.getElementById('btn-capture-photo');
-      const btnClear = document.getElementById('btn-clear-photo');
+      function capturePhoto() {
+        const video = document.getElementById("camera-stream");
+        const canvas = document.getElementById("photo-canvas");
+        const preview = document.getElementById("photo-preview");
+        const btnStart = document.getElementById("btn-start-camera");
+        const btnCapture = document.getElementById("btn-capture-photo");
+        const btnClear = document.getElementById("btn-clear-photo");
 
-      canvas.width = video.videoWidth || 360;
-      canvas.height = video.videoHeight || 440;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.width = video.videoWidth || 360;
+        canvas.height = video.videoHeight || 440;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-      preview.src = currentPhotoBase64;
-      preview.classList.remove('hidden');
-      video.classList.add('hidden');
-      btnCapture.classList.add('hidden');
-      btnStart.classList.remove('hidden');
-      btnClear.classList.remove('hidden');
+        currentPhotoBase64 = canvas.toDataURL("image/jpeg", 0.8);
+        preview.src = currentPhotoBase64;
+        preview.classList.remove("hidden");
+        video.classList.add("hidden");
+        btnCapture.classList.add("hidden");
+        btnStart.classList.remove("hidden");
+        btnClear.classList.remove("hidden");
 
-      stopCameraStream();
-      showToast('Fotografía capturada correctamente.', 'success');
-    }
-
-    function stopCameraStream() {
-      if (cameraMediaStream) {
-        cameraMediaStream.getTracks().forEach(track => track.stop());
-        cameraMediaStream = null;
+        stopCameraStream();
+        showToast("Fotografía capturada correctamente.", "success");
       }
-    }
 
-    function handlePhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      function stopCameraStream() {
+        if (cameraMediaStream) {
+          cameraMediaStream.getTracks().forEach((track) => track.stop());
+          cameraMediaStream = null;
+        }
+      }
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        // Comprimir imagen para optimizar localStorage
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.getElementById('photo-canvas');
-          const maxW = 420;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
 
-          currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
-          const preview = document.getElementById('photo-preview');
-          preview.src = currentPhotoBase64;
-          preview.classList.remove('hidden');
-          document.getElementById('photo-placeholder').classList.add('hidden');
-          document.getElementById('camera-stream').classList.add('hidden');
-          document.getElementById('btn-clear-photo').classList.remove('hidden');
-          stopCameraStream();
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          // Comprimir imagen para optimizar localStorage
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.getElementById("photo-canvas");
+            const maxW = 420;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            currentPhotoBase64 = canvas.toDataURL("image/jpeg", 0.8);
+            const preview = document.getElementById("photo-preview");
+            preview.src = currentPhotoBase64;
+            preview.classList.remove("hidden");
+            document
+              .getElementById("photo-placeholder")
+              .classList.add("hidden");
+            document.getElementById("camera-stream").classList.add("hidden");
+            document
+              .getElementById("btn-clear-photo")
+              .classList.remove("hidden");
+            stopCameraStream();
+          };
+          img.src = e.target.result;
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
+        reader.readAsDataURL(file);
+      }
 
-    function clearPhoto() {
-      currentPhotoBase64 = '';
-      document.getElementById('photo-preview').classList.add('hidden');
-      document.getElementById('photo-preview').src = '';
-      document.getElementById('photo-placeholder').classList.remove('hidden');
-      document.getElementById('btn-clear-photo').classList.add('hidden');
-      document.getElementById('photo-file-input').value = '';
-    }
+      function clearPhoto() {
+        currentPhotoBase64 = "";
+        document.getElementById("photo-preview").classList.add("hidden");
+        document.getElementById("photo-preview").src = "";
+        document.getElementById("photo-placeholder").classList.remove("hidden");
+        document.getElementById("btn-clear-photo").classList.add("hidden");
+        document.getElementById("photo-file-input").value = "";
+      }
 
-    // =========================================================================
-    // 6. BLOQUES DINÁMICOS DE EXPERIENCIA LABORAL
-    // =========================================================================
-    function addExperienceBlock(data = null) {
-      const container = document.getElementById('experience-list');
-      const index = container.children.length + 1;
-      const block = document.createElement('div');
-      block.className = 'exp-item bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4 relative';
+      // =========================================================================
+      // 6. BLOQUES DINÁMICOS DE EXPERIENCIA LABORAL
+      // =========================================================================
+      function addExperienceBlock(data = null) {
+        const container = document.getElementById("experience-list");
+        const index = container.children.length + 1;
+        const block = document.createElement("div");
+        block.className =
+          "exp-item bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4 relative";
 
-      block.innerHTML = `
+        block.innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
           <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-lg">
             Empleo Anterior #${index}
           </span>
-          ${index > 1 ? `
+          ${
+            index > 1
+              ? `
             <button type="button" onclick="this.closest('.exp-item').remove()" class="text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Quitar
             </button>
-          ` : ''}
+          `
+              : ""
+          }
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Rancho / Empresa</label>
-            <input type="text" class="exp-empresa w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Rancho Ojo Zarco" value="${data?.empresa || ''}" />
+            <input type="text" class="exp-empresa w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Rancho Ojo Zarco" value="${data?.empresa || ""}" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Ubicación / Municipio</label>
-            <input type="text" class="exp-ubicacion w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Pabellón / Luis Moya" value="${data?.ubicacion || ''}" />
+            <input type="text" class="exp-ubicacion w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Pabellón / Luis Moya" value="${data?.ubicacion || ""}" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Puesto y Actividades Principales</label>
-            <input type="text" class="exp-puesto w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Plantar, cortar y limpiar cebolla / Fumigador con mochila" value="${data?.puesto || ''}" />
+            <input type="text" class="exp-puesto w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Plantar, cortar y limpiar cebolla / Fumigador con mochila" value="${data?.puesto || ""}" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Horario Laboral</label>
-            <input type="text" class="exp-horario w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Lunes a sábado 7:00 am a 3:00 pm" value="${data?.horario || ''}" />
+            <input type="text" class="exp-horario w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Lunes a sábado 7:00 am a 3:00 pm" value="${data?.horario || ""}" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Sueldo Semanal ($)</label>
-              <input type="number" class="exp-sueldo w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="1900" value="${data?.sueldo || ''}" />
+              <input type="number" class="exp-sueldo w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="1900" value="${data?.sueldo || ""}" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Tiempo Laborado</label>
-              <input type="text" class="exp-tiempo w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. 4 meses" value="${data?.tiempo || ''}" />
+              <input type="text" class="exp-tiempo w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. 4 meses" value="${data?.tiempo || ""}" />
             </div>
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Motivo de Separación</label>
-            <input type="text" class="exp-motivo w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Fin de temporada / Enfermedad por químico" value="${data?.motivoSalida || ''}" />
+            <input type="text" class="exp-motivo w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" placeholder="Ej. Fin de temporada / Enfermedad por químico" value="${data?.motivoSalida || ""}" />
           </div>
         </div>
       `;
 
-      container.appendChild(block);
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // 7. GUARDAR NUEVA SOLICITUD
-    // =========================================================================
-    function handleSaveCandidate(event) {
-      event.preventDefault();
-
-      const nombre = document.getElementById('input-nombre').value.trim().toUpperCase();
-      const telefono = document.getElementById('input-telefono').value.trim();
-      const colonia = document.getElementById('input-colonia').value.trim();
-
-      if (!nombre || !telefono || !colonia) {
-        showToast('Por favor completa Nombre, Teléfono y Colonia.', 'warning');
-        return;
+        container.appendChild(block);
+        lucide.createIcons();
       }
 
-      const tractorRadio = document.querySelector('input[name="tractor"]:checked');
-      const experiencias = [];
-      document.querySelectorAll('.exp-item').forEach(item => {
-        const empresa = item.querySelector('.exp-empresa').value.trim();
-        const puesto = item.querySelector('.exp-puesto').value.trim();
-        if (empresa || puesto) {
-          experiencias.push({
-            empresa: empresa || 'No especificado',
-            ubicacion: item.querySelector('.exp-ubicacion').value.trim() || 'Zona agrícola',
-            puesto: puesto || 'Peón de campo',
-            horario: item.querySelector('.exp-horario').value.trim() || 'Turno diurno',
-            sueldo: Number(item.querySelector('.exp-sueldo').value) || 0,
-            tiempo: item.querySelector('.exp-tiempo').value.trim() || 'No especificado',
-            motivoSalida: item.querySelector('.exp-motivo').value.trim() || 'No especificado'
-          });
+      // =========================================================================
+      // 7. GUARDAR NUEVA SOLICITUD
+      // =========================================================================
+      function handleSaveCandidate(event) {
+        event.preventDefault();
+
+        const nombre = document
+          .getElementById("input-nombre")
+          .value.trim()
+          .toUpperCase();
+        const telefono = document.getElementById("input-telefono").value.trim();
+        const colonia = document.getElementById("input-colonia").value.trim();
+
+        if (!nombre || !telefono || !colonia) {
+          showToast(
+            "Por favor completa Nombre, Teléfono y Colonia.",
+            "warning",
+          );
+          return;
         }
-      });
 
-      const newCandidate = {
-        id: 'cand-' + Date.now(),
-        nombre,
-        telefono,
-        colonia,
-        familia: document.getElementById('input-familia').value.trim() || 'Sin dependientes reportados',
-        estudios: document.getElementById('input-estudios').value,
-        estudiosMotivo: document.getElementById('input-estudios-motivo').value.trim(),
-        tractor: tractorRadio ? tractorRadio.value : 'No',
-        disponibilidad: document.getElementById('input-disponibilidad').value,
-        transporte: document.getElementById('input-transporte').value,
-        salarioEsperado: Number(document.getElementById('input-salario-esperado').value) || 0,
-        salud: document.getElementById('input-salud').value.trim(),
-        foto: currentPhotoBase64 || generateInitialsAvatar(nombre),
-        modoRegistro: formMode === 'linyu' ? 'Asistido por Linyu' : 'Auto-registro',
-        fechaRegistro: new Date().toISOString().split('T')[0],
-        estatus: 'En revisión',
-        puestoSugerido: tractorRadio?.value === 'Sí' ? 'Tractorista / Operador' : 'Cuadrilla General / Cosecha',
-        calificacion: 3,
-        notasRH: '',
-        experiencias
-      };
+        const tractorRadio = document.querySelector(
+          'input[name="tractor"]:checked',
+        );
+        const experiencias = [];
+        document.querySelectorAll(".exp-item").forEach((item) => {
+          const empresa = item.querySelector(".exp-empresa").value.trim();
+          const puesto = item.querySelector(".exp-puesto").value.trim();
+          if (empresa || puesto) {
+            experiencias.push({
+              empresa: empresa || "No especificado",
+              ubicacion:
+                item.querySelector(".exp-ubicacion").value.trim() ||
+                "Zona agrícola",
+              puesto: puesto || "Peón de campo",
+              horario:
+                item.querySelector(".exp-horario").value.trim() ||
+                "Turno diurno",
+              sueldo: Number(item.querySelector(".exp-sueldo").value) || 0,
+              tiempo:
+                item.querySelector(".exp-tiempo").value.trim() ||
+                "No especificado",
+              motivoSalida:
+                item.querySelector(".exp-motivo").value.trim() ||
+                "No especificado",
+            });
+          }
+        });
 
-      candidates.unshift(newCandidate);
-      saveCandidatesToStorage();
-      resetForm();
-      showToast(`Solicitud de ${nombre} guardada exitosamente.`, 'success');
-      switchTab('candidatos');
-    }
+        const newCandidate = {
+          id: "cand-" + Date.now(),
+          nombre,
+          telefono,
+          colonia,
+          familia:
+            document.getElementById("input-familia").value.trim() ||
+            "Sin dependientes reportados",
+          estudios: document.getElementById("input-estudios").value,
+          estudiosMotivo: document
+            .getElementById("input-estudios-motivo")
+            .value.trim(),
+          tractor: tractorRadio ? tractorRadio.value : "No",
+          disponibilidad: document.getElementById("input-disponibilidad").value,
+          transporte: document.getElementById("input-transporte").value,
+          salarioEsperado:
+            Number(document.getElementById("input-salario-esperado").value) ||
+            0,
+          salud: document.getElementById("input-salud").value.trim(),
+          foto: currentPhotoBase64 || generateInitialsAvatar(nombre),
+          modoRegistro:
+            formMode === "linyu" ? "Asistido por Linyu" : "Auto-registro",
+          fechaRegistro: new Date().toISOString().split("T")[0],
+          estatus: "En revisión",
+          puestoSugerido:
+            tractorRadio?.value === "Sí"
+              ? "Tractorista / Operador"
+              : "Cuadrilla General / Cosecha",
+          calificacion: 3,
+          notasRH: "",
+          experiencias,
+        };
 
-    function generateInitialsAvatar(name) {
-      const initials = name.split(' ').slice(0, 2).map(n => n[0]).join('');
-      return `data:image/svg+xml;utf8,${encodeURIComponent(`
+        candidates.unshift(newCandidate);
+        saveCandidatesToStorage();
+        resetForm();
+        showToast(`Solicitud de ${nombre} guardada exitosamente.`, "success");
+        switchTab("candidatos");
+      }
+
+      function generateInitialsAvatar(name) {
+        const initials = name
+          .split(" ")
+          .slice(0, 2)
+          .map((n) => n[0])
+          .join("");
+        return `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
           <rect width="200" height="240" fill="#065f46"/>
           <text x="100" y="135" font-family="sans-serif" font-size="64" font-weight="bold" fill="#a7f3d0" text-anchor="middle">${initials}</text>
         </svg>
       `)}`;
-    }
-
-    function resetForm() {
-      document.getElementById('candidate-form').reset();
-      clearPhoto();
-      const expContainer = document.getElementById('experience-list');
-      expContainer.innerHTML = '';
-      addExperienceBlock();
-    }
-
-    // =========================================================================
-    // 8. RENDERIZADO Y FILTRADO DEL BANCO DE CANDIDATOS
-    // =========================================================================
-    function toggleChipFilter(key) {
-      activeChipFilters[key] = !activeChipFilters[key];
-      const chip = document.getElementById(`chip-${key}`);
-      if (activeChipFilters[key]) {
-        chip.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-600 bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5';
-      } else {
-        chip.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
       }
-      renderCandidates();
-    }
 
-    function clearAllFilters() {
-      document.getElementById('filter-search').value = '';
-      document.getElementById('filter-status').value = 'TODOS';
-      document.getElementById('filter-salary').value = '999999';
-      ['tractor', 'transporte', 'disponibilidad'].forEach(k => {
-        activeChipFilters[k] = false;
-        const chip = document.getElementById(`chip-${k}`);
-        chip.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5';
-      });
-      renderCandidates();
-    }
+      function resetForm() {
+        document.getElementById("candidate-form").reset();
+        clearPhoto();
+        const expContainer = document.getElementById("experience-list");
+        expContainer.innerHTML = "";
+        addExperienceBlock();
+      }
 
-    function getStatusBadgeHTML(status) {
-      const styles = {
-        'En revisión': 'bg-amber-100 text-amber-800 border-amber-200',
-        'Preseleccionado': 'bg-blue-100 text-blue-800 border-blue-200',
-        'Contratado': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        'No viable': 'bg-rose-100 text-rose-800 border-rose-200'
-      };
-      const cls = styles[status] || styles['En revisión'];
-      return `<span class="px-3 py-1 rounded-full text-xs font-extrabold border ${cls}">${status}</span>`;
-    }
-
-    function renderCandidates() {
-      const grid = document.getElementById('candidates-grid');
-      const search = document.getElementById('filter-search').value.toLowerCase().trim();
-      const statusFilter = document.getElementById('filter-status').value;
-      const maxSalary = Number(document.getElementById('filter-salary').value);
-
-      const filtered = candidates.filter(c => {
-        if (statusFilter !== 'TODOS' && c.estatus !== statusFilter) return false;
-        if (c.salarioEsperado > maxSalary) return false;
-        if (activeChipFilters.tractor && c.tractor !== 'Sí') return false;
-        if (activeChipFilters.transporte && !c.transporte.toLowerCase().includes('propia') && !c.transporte.toLowerCase().includes('propio')) return false;
-        if (activeChipFilters.disponibilidad && !c.disponibilidad.toLowerCase().includes('completa')) return false;
-
-        if (search) {
-          const expText = c.experiencias.map(e => `${e.empresa} ${e.ubicacion} ${e.puesto}`).join(' ').toLowerCase();
-          const haystack = `${c.nombre} ${c.colonia} ${c.telefono} ${expText}`.toLowerCase();
-          if (!haystack.includes(search)) return false;
+      // =========================================================================
+      // 8. RENDERIZADO Y FILTRADO DEL BANCO DE CANDIDATOS
+      // =========================================================================
+      function toggleChipFilter(key) {
+        activeChipFilters[key] = !activeChipFilters[key];
+        const chip = document.getElementById(`chip-${key}`);
+        if (activeChipFilters[key]) {
+          chip.className =
+            "px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-600 bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5";
+        } else {
+          chip.className =
+            "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5";
         }
-        return true;
-      });
+        renderCandidates();
+      }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
+      function clearAllFilters() {
+        document.getElementById("filter-search").value = "";
+        document.getElementById("filter-status").value = "TODOS";
+        document.getElementById("filter-salary").value = "999999";
+        ["tractor", "transporte", "disponibilidad"].forEach((k) => {
+          activeChipFilters[k] = false;
+          const chip = document.getElementById(`chip-${k}`);
+          chip.className =
+            "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5";
+        });
+        renderCandidates();
+      }
+
+      function getStatusBadgeHTML(status) {
+        const styles = {
+          "En revisión": "bg-amber-100 text-amber-800 border-amber-200",
+          Preseleccionado: "bg-blue-100 text-blue-800 border-blue-200",
+          Contratado: "bg-emerald-100 text-emerald-800 border-emerald-200",
+          "No viable": "bg-rose-100 text-rose-800 border-rose-200",
+        };
+        const cls = styles[status] || styles["En revisión"];
+        return `<span class="px-3 py-1 rounded-full text-xs font-extrabold border ${cls}">${status}</span>`;
+      }
+
+      function renderCandidates() {
+        const grid = document.getElementById("candidates-grid");
+        const search = document
+          .getElementById("filter-search")
+          .value.toLowerCase()
+          .trim();
+        const statusFilter = document.getElementById("filter-status").value;
+        const maxSalary = Number(
+          document.getElementById("filter-salary").value,
+        );
+
+        const filtered = candidates.filter((c) => {
+          if (statusFilter !== "TODOS" && c.estatus !== statusFilter)
+            return false;
+          if (c.salarioEsperado > maxSalary) return false;
+          if (activeChipFilters.tractor && c.tractor !== "Sí") return false;
+          if (
+            activeChipFilters.transporte &&
+            !c.transporte.toLowerCase().includes("propia") &&
+            !c.transporte.toLowerCase().includes("propio")
+          )
+            return false;
+          if (
+            activeChipFilters.disponibilidad &&
+            !c.disponibilidad.toLowerCase().includes("completa")
+          )
+            return false;
+
+          if (search) {
+            const expText = c.experiencias
+              .map((e) => `${e.empresa} ${e.ubicacion} ${e.puesto}`)
+              .join(" ")
+              .toLowerCase();
+            const haystack =
+              `${c.nombre} ${c.colonia} ${c.telefono} ${expText}`.toLowerCase();
+            if (!haystack.includes(search)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
           <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
             <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
               <i data-lucide="search-x" class="w-7 h-7"></i>
@@ -1362,15 +2054,23 @@
             <p class="text-sm text-slate-500 mt-1">Intenta ajustar los filtros de búsqueda o registra una nueva solicitud.</p>
           </div>
         `;
-        lucide.createIcons();
-        return;
-      }
+          lucide.createIcons();
+          return;
+        }
 
-      grid.innerHTML = filtered.map(c => {
-        const hasHealthAlert = c.salud && (c.salud.toLowerCase().includes('alerta') || c.salud.toLowerCase().includes('químico') || c.salud.toLowerCase().includes('enferm'));
-        const lastExp = c.experiencias && c.experiencias.length > 0 ? c.experiencias[0] : null;
+        grid.innerHTML = filtered
+          .map((c) => {
+            const hasHealthAlert =
+              c.salud &&
+              (c.salud.toLowerCase().includes("alerta") ||
+                c.salud.toLowerCase().includes("químico") ||
+                c.salud.toLowerCase().includes("enferm"));
+            const lastExp =
+              c.experiencias && c.experiencias.length > 0
+                ? c.experiencias[0]
+                : null;
 
-        return `
+            return `
           <article class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/90 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between gap-4">
             <div>
               <!-- Cabecera Tarjeta -->
@@ -1387,42 +2087,50 @@
                     <span class="truncate">${c.colonia}</span>
                   </p>
                   <p class="text-xs font-bold text-emerald-800 mt-1">
-                    Expectativa: $${Number(c.salarioEsperado).toLocaleString('es-MX')} / sem
+                    Expectativa: $${Number(c.salarioEsperado).toLocaleString("es-MX")} / sem
                   </p>
                 </div>
               </div>
 
               <!-- Badges de Habilidades / Logística -->
               <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${c.tractor === 'Sí' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${c.tractor === "Sí" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">
                   🚜 Tractor: ${c.tractor}
                 </span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
                   ${c.transporte}
                 </span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
-                  ⏰ ${c.disponibilidad.split(' ')[0]}
+                  ⏰ ${c.disponibilidad.split(" ")[0]}
                 </span>
               </div>
 
               <!-- Resumen Última Experiencia -->
-              ${lastExp ? `
+              ${
+                lastExp
+                  ? `
                 <div class="mt-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-xs space-y-1">
                   <div class="font-bold text-slate-800 flex items-center justify-between">
                     <span>Último: ${lastExp.empresa} (${lastExp.ubicacion})</span>
-                    <span class="text-emerald-700">$${Number(lastExp.sueldo).toLocaleString('es-MX')}/sem</span>
+                    <span class="text-emerald-700">$${Number(lastExp.sueldo).toLocaleString("es-MX")}/sem</span>
                   </div>
                   <p class="text-slate-600 line-clamp-1">${lastExp.puesto}</p>
                 </div>
-              ` : ''}
+              `
+                  : ""
+              }
 
               <!-- Alerta Preventiva si existe -->
-              ${hasHealthAlert ? `
+              ${
+                hasHealthAlert
+                  ? `
                 <div class="mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
                   <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                   <span class="line-clamp-2 font-medium">${c.salud}</span>
                 </div>
-              ` : ''}
+              `
+                  : ""
+              }
             </div>
 
             <!-- Botones de Acción Directa -->
@@ -1430,7 +2138,7 @@
               <a href="tel:${c.telefono}" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Llamar">
                 <i data-lucide="phone" class="w-4 h-4"></i>
               </a>
-              <a href="https://wa.me/52${c.telefono.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola ${c.nombre}, te contactamos de Recursos Humanos respecto a tu solicitud de empleo.`)}" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition" title="Enviar WhatsApp">
+              <a href="https://wa.me/52${c.telefono.replace(/\D/g, "")}?text=${encodeURIComponent(`Hola ${c.nombre}, te contactamos de Recursos Humanos respecto a tu solicitud de empleo.`)}" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition" title="Enviar WhatsApp">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
               </a>
               <button onclick="openCandidateModal('${c.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
@@ -1440,23 +2148,28 @@
             </div>
           </article>
         `;
-      }).join('');
+          })
+          .join("");
 
-      lucide.createIcons();
-    }
+        lucide.createIcons();
+      }
 
-    // =========================================================================
-    // 9. MODAL DE EXAMEN Y CONTRATACIÓN DE CANDIDATO
-    // =========================================================================
-    function openCandidateModal(id) {
-      const c = candidates.find(item => item.id === id);
-      if (!c) return;
-      currentModalCandidateId = id;
+      // =========================================================================
+      // 9. MODAL DE EXAMEN Y CONTRATACIÓN DE CANDIDATO
+      // =========================================================================
+      function openCandidateModal(id) {
+        const c = candidates.find((item) => item.id === id);
+        if (!c) return;
+        currentModalCandidateId = id;
 
-      const hasHealthAlert = c.salud && (c.salud.toLowerCase().includes('alerta') || c.salud.toLowerCase().includes('químico') || c.salud.toLowerCase().includes('enferm'));
+        const hasHealthAlert =
+          c.salud &&
+          (c.salud.toLowerCase().includes("alerta") ||
+            c.salud.toLowerCase().includes("químico") ||
+            c.salud.toLowerCase().includes("enferm"));
 
-      const body = document.getElementById('modal-content-body');
-      body.innerHTML = `
+        const body = document.getElementById("modal-content-body");
+        body.innerHTML = `
         <!-- Perfil Principal -->
         <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
           <img src="${c.foto}" alt="${c.nombre}" class="w-28 h-36 rounded-2xl object-cover border-2 border-white shadow-md shrink-0 bg-slate-200" />
@@ -1469,8 +2182,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600 pt-1">
               <div><strong>📍 Domicilio:</strong> ${c.colonia}</div>
               <div><strong>📞 Teléfono:</strong> <a href="tel:${c.telefono}" class="text-emerald-700 font-bold underline">${c.telefono}</a></div>
-              <div><strong>🎓 Estudios:</strong> ${c.estudios} ${c.estudiosMotivo ? `(${c.estudiosMotivo})` : ''}</div>
-              <div><strong>💰 Expectativa:</strong> <span class="text-emerald-800 font-extrabold">$${Number(c.salarioEsperado).toLocaleString('es-MX')} / semana</span></div>
+              <div><strong>🎓 Estudios:</strong> ${c.estudios} ${c.estudiosMotivo ? `(${c.estudiosMotivo})` : ""}</div>
+              <div><strong>💰 Expectativa:</strong> <span class="text-emerald-800 font-extrabold">$${Number(c.salarioEsperado).toLocaleString("es-MX")} / semana</span></div>
             </div>
             <div class="text-xs sm:text-sm text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/80 mt-2">
               <strong>👨‍👩‍👧 Situación Familiar:</strong> ${c.familia}
@@ -1479,15 +2192,19 @@
         </div>
 
         <!-- Alerta Preventiva de Salud -->
-        ${c.salud ? `
-          <div class="p-4 rounded-2xl border ${hasHealthAlert ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-slate-50 border-slate-200 text-slate-800'}">
+        ${
+          c.salud
+            ? `
+          <div class="p-4 rounded-2xl border ${hasHealthAlert ? "bg-amber-50 border-amber-300 text-amber-950" : "bg-slate-50 border-slate-200 text-slate-800"}">
             <div class="flex items-center gap-2 font-extrabold text-sm mb-1">
-              <i data-lucide="${hasHealthAlert ? 'shield-alert' : 'heart-pulse'}" class="w-5 h-5 ${hasHealthAlert ? 'text-amber-600' : 'text-emerald-600'}"></i>
+              <i data-lucide="${hasHealthAlert ? "shield-alert" : "heart-pulse"}" class="w-5 h-5 ${hasHealthAlert ? "text-amber-600" : "text-emerald-600"}"></i>
               <span>Observaciones de Salud y Seguridad Laboral</span>
             </div>
             <p class="text-xs sm:text-sm leading-relaxed">${c.salud}</p>
           </div>
-        ` : ''}
+        `
+            : ""
+        }
 
         <!-- Logística y Habilidades -->
         <div class="grid grid-cols-3 gap-3 text-center">
@@ -1501,7 +2218,7 @@
           </div>
           <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
             <div class="text-[11px] font-bold text-emerald-700 uppercase">Disponibilidad</div>
-            <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${c.disponibilidad.split(' ')[0]}</div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${c.disponibilidad.split(" ")[0]}</div>
           </div>
         </div>
 
@@ -1511,11 +2228,16 @@
             <i data-lucide="briefcase" class="w-4 h-4 text-emerald-700"></i>
             <span>Historial Laboral en Campo (${c.experiencias.length})</span>
           </h4>
-          ${c.experiencias.length === 0 ? '<p class="text-sm text-slate-500">Sin empleos anteriores registrados.</p>' : c.experiencias.map((exp, idx) => `
+          ${
+            c.experiencias.length === 0
+              ? '<p class="text-sm text-slate-500">Sin empleos anteriores registrados.</p>'
+              : c.experiencias
+                  .map(
+                    (exp, idx) => `
             <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-extrabold text-slate-900 text-sm">${idx + 1}. ${exp.empresa} — <span class="text-emerald-700">${exp.ubicacion}</span></span>
-                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs">$${Number(exp.sueldo).toLocaleString('es-MX')} / sem</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs">$${Number(exp.sueldo).toLocaleString("es-MX")} / sem</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-700"><strong>Actividades:</strong> ${exp.puesto}</p>
               <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
@@ -1526,7 +2248,10 @@
                 <strong>Motivo de separación:</strong> ${exp.motivoSalida}
               </p>
             </div>
-          `).join('')}
+          `,
+                  )
+                  .join("")
+          }
         </div>
 
         <!-- Panel de Decisión Exclusivo RH -->
@@ -1540,166 +2265,216 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Estatus del Proceso</label>
               <select id="rh-eval-status" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white font-bold text-sm">
-                <option value="En revisión" ${c.estatus === 'En revisión' ? 'selected' : ''}>🟡 Nuevo / En revisión</option>
-                <option value="Preseleccionado" ${c.estatus === 'Preseleccionado' ? 'selected' : ''}>🔵 Preseleccionado</option>
-                <option value="Contratado" ${c.estatus === 'Contratado' ? 'selected' : ''}>🟢 Contratado</option>
-                <option value="No viable" ${c.estatus === 'No viable' ? 'selected' : ''}>🔴 No viable</option>
+                <option value="En revisión" ${c.estatus === "En revisión" ? "selected" : ""}>🟡 Nuevo / En revisión</option>
+                <option value="Preseleccionado" ${c.estatus === "Preseleccionado" ? "selected" : ""}>🔵 Preseleccionado</option>
+                <option value="Contratado" ${c.estatus === "Contratado" ? "selected" : ""}>🟢 Contratado</option>
+                <option value="No viable" ${c.estatus === "No viable" ? "selected" : ""}>🔴 No viable</option>
               </select>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Área / Puesto Asignado</label>
               <select id="rh-eval-puesto" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white font-semibold text-sm">
-                <option value="Cuadrilla de Cosecha / Producción" ${c.puestoSugerido === 'Cuadrilla de Cosecha / Producción' ? 'selected' : ''}>Cuadrilla de Cosecha / Producción</option>
-                <option value="Cuadrilla General" ${c.puestoSugerido === 'Cuadrilla General' ? 'selected' : ''}>Cuadrilla General</option>
-                <option value="Sistema de Riego" ${c.puestoSugerido === 'Sistema de Riego' ? 'selected' : ''}>Sistema de Riego</option>
-                <option value="Tractorista / Maquinaria" ${c.puestoSugerido === 'Tractorista / Maquinaria' ? 'selected' : ''}>Tractorista / Maquinaria</option>
-                <option value="Empaque y Selección" ${c.puestoSugerido === 'Empaque y Selección' ? 'selected' : ''}>Empaque y Selección</option>
+                <option value="Cuadrilla de Cosecha / Producción" ${c.puestoSugerido === "Cuadrilla de Cosecha / Producción" ? "selected" : ""}>Cuadrilla de Cosecha / Producción</option>
+                <option value="Cuadrilla General" ${c.puestoSugerido === "Cuadrilla General" ? "selected" : ""}>Cuadrilla General</option>
+                <option value="Sistema de Riego" ${c.puestoSugerido === "Sistema de Riego" ? "selected" : ""}>Sistema de Riego</option>
+                <option value="Tractorista / Maquinaria" ${c.puestoSugerido === "Tractorista / Maquinaria" ? "selected" : ""}>Tractorista / Maquinaria</option>
+                <option value="Empaque y Selección" ${c.puestoSugerido === "Empaque y Selección" ? "selected" : ""}>Empaque y Selección</option>
               </select>
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Notas de Entrevista / Evaluación RH</label>
-            <textarea id="rh-eval-notas" rows="3" placeholder="Escribe observaciones de entrevista, fecha de ingreso o condiciones acordadas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">${c.notasRH || ''}</textarea>
+            <textarea id="rh-eval-notas" rows="3" placeholder="Escribe observaciones de entrevista, fecha de ingreso o condiciones acordadas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">${c.notasRH || ""}</textarea>
           </div>
         </div>
       `;
 
-      // Configurar botón de eliminar
-      document.getElementById('btn-delete-candidate').onclick = () => deleteCandidate(c.id);
+        // Configurar botón de eliminar
+        document.getElementById("btn-delete-candidate").onclick = () =>
+          deleteCandidate(c.id);
 
-      document.getElementById('candidate-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
+        document.getElementById("candidate-modal").classList.remove("hidden");
+        lucide.createIcons();
+      }
 
-    function closeCandidateModal() {
-      document.getElementById('candidate-modal').classList.add('hidden');
-      currentModalCandidateId = null;
-    }
+      function closeCandidateModal() {
+        document.getElementById("candidate-modal").classList.add("hidden");
+        currentModalCandidateId = null;
+      }
 
-    function saveRHEvaluation() {
-      if (!currentModalCandidateId) return;
-      const idx = candidates.findIndex(c => c.id === currentModalCandidateId);
-      if (idx === -1) return;
+      function saveRHEvaluation() {
+        if (!currentModalCandidateId) return;
+        const idx = candidates.findIndex(
+          (c) => c.id === currentModalCandidateId,
+        );
+        if (idx === -1) return;
 
-      candidates[idx].estatus = document.getElementById('rh-eval-status').value;
-      candidates[idx].puestoSugerido = document.getElementById('rh-eval-puesto').value;
-      candidates[idx].notasRH = document.getElementById('rh-eval-notas').value.trim();
+        candidates[idx].estatus =
+          document.getElementById("rh-eval-status").value;
+        candidates[idx].puestoSugerido =
+          document.getElementById("rh-eval-puesto").value;
+        candidates[idx].notasRH = document
+          .getElementById("rh-eval-notas")
+          .value.trim();
 
-      saveCandidatesToStorage();
-      renderCandidates();
-      renderSummary();
-      closeCandidateModal();
-      showToast(`Evaluación actualizada: ${candidates[idx].nombre} (${candidates[idx].estatus})`, 'success');
-    }
+        saveCandidatesToStorage();
+        renderCandidates();
+        renderSummary();
+        closeCandidateModal();
+        showToast(
+          `Evaluación actualizada: ${candidates[idx].nombre} (${candidates[idx].estatus})`,
+          "success",
+        );
+      }
 
-    function deleteCandidate(id) {
-      candidates = candidates.filter(c => c.id !== id);
-      saveCandidatesToStorage();
-      renderCandidates();
-      renderSummary();
-      closeCandidateModal();
-      showToast('Registro eliminado del banco de candidatos.', 'info');
-    }
+      function deleteCandidate(id) {
+        candidates = candidates.filter((c) => c.id !== id);
+        saveCandidatesToStorage();
+        renderCandidates();
+        renderSummary();
+        closeCandidateModal();
+        showToast("Registro eliminado del banco de candidatos.", "info");
+      }
 
-    // =========================================================================
-    // 10. PANEL RESUMEN Y EXPORTACIÓN CSV / EXCEL
-    // =========================================================================
-    function renderSummary() {
-      document.getElementById('kpi-total').textContent = candidates.length;
-      document.getElementById('kpi-preseleccionados').textContent = candidates.filter(c => c.estatus === 'Preseleccionado').length;
-      document.getElementById('kpi-contratados').textContent = candidates.filter(c => c.estatus === 'Contratado').length;
-      document.getElementById('kpi-transporte').textContent = candidates.filter(c =>
-        c.transporte.toLowerCase().includes('propia') || c.transporte.toLowerCase().includes('propio')
-      ).length;
-      document.getElementById('kpi-tractoristas').textContent = candidates.filter(c => c.tractor === 'Sí').length;
+      // =========================================================================
+      // 10. PANEL RESUMEN Y EXPORTACIÓN CSV / EXCEL
+      // =========================================================================
+      function renderSummary() {
+        document.getElementById("kpi-total").textContent = candidates.length;
+        document.getElementById("kpi-preseleccionados").textContent =
+          candidates.filter((c) => c.estatus === "Preseleccionado").length;
+        document.getElementById("kpi-contratados").textContent =
+          candidates.filter((c) => c.estatus === "Contratado").length;
+        document.getElementById("kpi-transporte").textContent =
+          candidates.filter(
+            (c) =>
+              c.transporte.toLowerCase().includes("propia") ||
+              c.transporte.toLowerCase().includes("propio"),
+          ).length;
+        document.getElementById("kpi-tractoristas").textContent =
+          candidates.filter((c) => c.tractor === "Sí").length;
 
-      const tbody = document.getElementById('summary-table-body');
-      tbody.innerHTML = candidates.map(c => `
+        const tbody = document.getElementById("summary-table-body");
+        tbody.innerHTML = candidates
+          .map(
+            (c) => `
         <tr class="hover:bg-slate-50 cursor-pointer" onclick="openCandidateModal('${c.id}')">
           <td class="py-3 px-3 font-bold text-slate-900">${c.nombre}</td>
           <td class="py-3 px-3 text-slate-600">${c.colonia}</td>
           <td class="py-3 px-3 text-slate-600">${c.transporte}</td>
-          <td class="py-3 px-3 font-semibold text-emerald-800">$${Number(c.salarioEsperado).toLocaleString('es-MX')}</td>
-          <td class="py-3 px-3 text-slate-700">${c.puestoSugerido || 'General'}</td>
+          <td class="py-3 px-3 font-semibold text-emerald-800">$${Number(c.salarioEsperado).toLocaleString("es-MX")}</td>
+          <td class="py-3 px-3 text-slate-700">${c.puestoSugerido || "General"}</td>
           <td class="py-3 px-3">${getStatusBadgeHTML(c.estatus)}</td>
         </tr>
-      `).join('');
-    }
-
-    function exportToCSV() {
-      if (candidates.length === 0) {
-        showToast('No hay datos para exportar.', 'warning');
-        return;
+      `,
+          )
+          .join("");
       }
 
-      const headers = [
-        'ID', 'Nombre Completo', 'Telefono', 'Colonia', 'Situacion Familiar',
-        'Estudios', 'Sabe Tractor', 'Disponibilidad', 'Transporte',
-        'Expectativa Semanal MXN', 'Ultimo Empleo', 'Observaciones Salud',
-        'Puesto Sugerido RH', 'Estatus RH', 'Notas RH', 'Fecha Registro'
-      ];
+      function exportToCSV() {
+        if (candidates.length === 0) {
+          showToast("No hay datos para exportar.", "warning");
+          return;
+        }
 
-      const rows = candidates.map(c => {
-        const lastExp = c.experiencias[0] ? `${c.experiencias[0].empresa} (${c.experiencias[0].puesto})` : 'N/A';
-        return [
-          c.id, c.nombre, c.telefono, c.colonia, c.familia,
-          c.estudios, c.tractor, c.disponibilidad, c.transporte,
-          c.salarioEsperado, lastExp, c.salud,
-          c.puestoSugerido || '', c.estatus, c.notasRH || '', c.fechaRegistro
-        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
+        const headers = [
+          "ID",
+          "Nombre Completo",
+          "Telefono",
+          "Colonia",
+          "Situacion Familiar",
+          "Estudios",
+          "Sabe Tractor",
+          "Disponibilidad",
+          "Transporte",
+          "Expectativa Semanal MXN",
+          "Ultimo Empleo",
+          "Observaciones Salud",
+          "Puesto Sugerido RH",
+          "Estatus RH",
+          "Notas RH",
+          "Fecha Registro",
+        ];
+
+        const rows = candidates.map((c) => {
+          const lastExp = c.experiencias[0]
+            ? `${c.experiencias[0].empresa} (${c.experiencias[0].puesto})`
+            : "N/A";
+          return [
+            c.id,
+            c.nombre,
+            c.telefono,
+            c.colonia,
+            c.familia,
+            c.estudios,
+            c.tractor,
+            c.disponibilidad,
+            c.transporte,
+            c.salarioEsperado,
+            lastExp,
+            c.salud,
+            c.puestoSugerido || "",
+            c.estatus,
+            c.notasRH || "",
+            c.fechaRegistro,
+          ]
+            .map((val) => `"${String(val || "").replace(/"/g, '""')}"`)
+            .join(",");
+        });
+
+        // BOM UTF-8 para que Excel abra acentos y ñ correctamente
+        const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csvContent], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `AgroTalento_RH_Candidatos_${new Date().toISOString().split("T")[0]}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast("Archivo CSV descargado (compatible con Excel).", "success");
+      }
+
+      // =========================================================================
+      // 11. UTILIDAD DE NOTIFICACIONES VISUALES (TOAST)
+      // =========================================================================
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+
+        const colors = {
+          success: "bg-emerald-800 text-white border-emerald-600",
+          warning: "bg-amber-600 text-white border-amber-500",
+          info: "bg-slate-800 text-white border-slate-700",
+        };
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all transform translate-y-0 ${colors[type] || colors.info}`;
+        toast.innerHTML = `<span>${message}</span>`;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(-8px)";
+          setTimeout(() => toast.remove(), 300);
+        }, 3400);
+      }
+
+      // =========================================================================
+      // INICIALIZACIÓN AL CARGAR LA PÁGINA
+      // =========================================================================
+      window.addEventListener("DOMContentLoaded", () => {
+        loadCandidates();
+        addExperienceBlock(); // Bloque inicial de experiencia laboral en formulario
+        renderCandidates();
+        renderSummary();
+        lucide.createIcons();
       });
-
-      // BOM UTF-8 para que Excel abra acentos y ñ correctamente
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `AgroTalento_RH_Candidatos_${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      showToast('Archivo CSV descargado (compatible con Excel).', 'success');
-    }
-
-    // =========================================================================
-    // 11. UTILIDAD DE NOTIFICACIONES VISUALES (TOAST)
-    // =========================================================================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-
-      const colors = {
-        success: 'bg-emerald-800 text-white border-emerald-600',
-        warning: 'bg-amber-600 text-white border-amber-500',
-        info: 'bg-slate-800 text-white border-slate-700'
-      };
-
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all transform translate-y-0 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3400);
-    }
-
-    // =========================================================================
-    // INICIALIZACIÓN AL CARGAR LA PÁGINA
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadCandidates();
-      addExperienceBlock(); // Bloque inicial de experiencia laboral en formulario
-      renderCandidates();
-      renderSummary();
-      lucide.createIcons();
-    });
-  </script>
-</body>
+    </script>
+  </body>
 </html>
